@@ -1,6 +1,6 @@
 {
   "name": "graph-explorer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Turns a complex algorithm or system into an interactive node-edge graph page, with an optional role experience that tells one incident scene by scene, and a notebook for the reader's questions.",
   "author": { "name": "JWK03-9233", "url": "https://github.com/JWK03-9233" },
   "homepage": "https://github.com/JWK03-9233/skill_GraphUnderstanding",

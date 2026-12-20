@@ -49,7 +49,7 @@ Two kinds of file live in a project's `data/` folder.
 - `facts`: `[["key", "value"], ...]` for numbers, shapes, complexity or config. Short values.
 - `detail`: `[["heading", "text"], ...]`, the part that teaches: 2 to 4 sections of 2 to 5 sentences under `desc` and `facts`. What to put there is in `authoring.md`. The text may use a blank line for a new paragraph, lines starting with `- ` for a list, `` `code` ``, `**bold**` and a ``` fence. Nothing else is formatted, and HTML shows as plain text.
 - `code`: a few lines of pseudo-code or real code. Newlines as `\n`.
-- `x`, `y`: give them to **every** node or to **none**. With none, the page lays the graph out automatically (top to bottom, dagre). Hand coordinates only pay off for a graph the reader will study closely; a partial set is an error. So when you add a node to a graph that has coordinates, give it some too, at least 190 apart sideways or 90 up and down from its neighbours.
+- `x`, `y`: give them to **every** node or to **none**. With none, the page lays the graph out automatically (top to bottom, dagre). Hand coordinates only pay off for a graph the reader will study closely, or for a page opened where cdnjs may not load (phones, sandboxed viewers), where coordinates baked from the auto layout keep it without the network; a partial set is an error. So when you add a node to a graph that has coordinates, give it some too, at least 190 apart sideways or 90 up and down from its neighbours.
 
 ### edges
 - `from`, `to`: node ids. Direction is the direction of the relation (data flows from → to; a writer points at what it writes; a controller points at what it controls).

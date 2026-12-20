@@ -19,7 +19,7 @@ The reader clicks a node and expects to learn two things: what this piece is, an
    - why it exists: what goes wrong without it, or which alternative was rejected and why
    - what people get wrong, edge cases, limits, what to look at when it fails in practice
    Use headings that say something about this node ("왜 √d로 나누나", "리더가 둘로 보이는 순간"), not the same template on every card. Don't repeat `desc`, `facts` or the edge descriptions. Explain a term the first time this node needs it. A small node can have one section; padding is worse than short.
-10. **Leave out coordinates** unless your brief asks for a hand layout. Auto layout is good enough for most graphs, and hand coordinates are slow to get right.
+10. **Leave out coordinates** unless your brief asks for a hand layout. Auto layout is good enough for most graphs, and hand coordinates are slow to get right. The one other case is a page that will be opened on a phone or in a sandboxed viewer (a file sent to the Claude app, an attachment): auto layout needs dagre from cdnjs, and where that is blocked or fails the page falls back to a plain row layout. For such a page, bake the auto layout in as coordinates after the graph is final; see "Bake the layout" in `SKILL.md`.
 
 ## Steps
 

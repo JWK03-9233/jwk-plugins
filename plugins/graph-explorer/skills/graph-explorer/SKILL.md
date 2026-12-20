@@ -86,6 +86,8 @@ Read the result yourself for what a script can't judge: one level throughout, no
 
 Then look at it. `index.html` opens straight from disk, and `index.html#<tab>--<node>` opens with that node selected, which is the easy way to take screenshots. Check each changed tab, one narrow width (about 375 px), and play each new story through to its end.
 
+**Bake the layout** when the page goes to a phone or a sandboxed viewer (the Claude app's file viewer, an attachment), so it does not depend on cdnjs there. Open `index.html` in a browser that can reach cdnjs, let each tab lay out, and read every node's centre from the drawing: for each `#nodes .nd`, the element's transform gives its top-left and its `rect` its size, and `data-n` is the node's index in that graph's `nodes`. Write the rounded centres into `data/<id>.json` as `x`/`y` for every node, check each label matches, and run `bundle.py` again. The page then skips dagre for that tab. Later new nodes need coordinates too (see `schema.md`).
+
 Deliver that one file:
 - **To send:** `python <skill>/scripts/bundle.py <project> <good-name>.html` also writes a copy under a name that means something to the person who gets it. If they gave you an HTML file, put the result beside it under a new name.
 - **claude.ai artifact:** `index.html` only, and switch on the note button's AI as in "In-page AI" below.
@@ -108,6 +110,6 @@ Without the declaration, and in a file opened from disk, the button still works:
 ## Notes
 
 - The page's own buttons are in Korean. Content can be in any language.
-- Opening a page contacts Google Fonts, and cdnjs for automatic layout. Offline it still opens, with system fonts and a plainer layout.
+- Opening a page contacts Google Fonts, and cdnjs for automatic layout. Offline, or when dagre fails to load or to run (some phone and sandboxed viewers), it still opens, with system fonts and a plainer layout.
 - Readers can open their own JSON as an extra tab; it stays in their browser.
 - `assets/examples/raft.json` has a full graph and role experience, `transformer.json` a hand layout. `new_project.py --examples` adds both as tabs.

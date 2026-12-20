@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
-<!-- graph-explorer template v3. To change CONTENT don't edit this file: edit data/*.json and run the graph-explorer skill's scripts/bundle.py, which rewrites the inline-data block near the end. No data/ folder? bundle.py with the extract option rebuilds it from this file. -->
+<!-- graph-explorer template v4. To change CONTENT don't edit this file: edit data/*.json and run the graph-explorer skill's scripts/bundle.py, which rewrites the inline-data block near the end. No data/ folder? bundle.py with the extract option rebuilds it from this file. -->
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--mute:light-dark(#585e66,#9fb6aa);
@@ -376,7 +376,7 @@ function normalize(raw){
 /* ---------- layout ---------- */
 let dagreP=null;
 const loadDagre=()=>dagreP||(dagreP=new Promise((ok,no)=>{if(window.dagre)return ok();const s=document.createElement('script');
- s.src='https://cdnjs.cloudflare.com/ajax/libs/dagre/0.8.5/dagre.min.js';s.crossOrigin='anonymous';s.integrity='sha512-psLUZfcgPmi012lcpVHkWoOqyztollwCGu4w/mXijFMK/YcdUdP06voJNVOJ7f/dUIlO2tGlDLuypRyXX2lcvQ==';s.onload=()=>ok();s.onerror=()=>{dagreP=null;no(new Error('dagre'))};document.head.appendChild(s)}));
+ s.src='https://cdnjs.cloudflare.com/ajax/libs/dagre/0.8.5/dagre.min.js';s.crossOrigin='anonymous';s.integrity='sha512-psLUZfcgPmi012lcpVHkWoOqyztollwCGu4w/mXijFMK/YcdUdP06voJNVOJ7f/dUIlO2tGlDLuypRyXX2lcvQ==';const t=setTimeout(()=>{dagreP=null;no(new Error('dagre timeout'))},8000);s.onload=()=>{clearTimeout(t);window.dagre?.graphlib?ok():(dagreP=null,no(new Error('dagre missing')))};s.onerror=()=>{clearTimeout(t);dagreP=null;no(new Error('dagre'))};document.head.appendChild(s)}));
 const cubic=e=>{const A=e.S,B=e.T;let p;
  if(e.via!=null){const sd=e.via>A.x?1:-1;p=[[A.x+sd*A.w/2,A.y],[e.via,A.y],[e.via,B.y],[B.x+sd*B.w/2,B.y]]}
  else if(Math.abs(A.y-B.y)<30){const d=B.x>A.x?1:-1,x1=A.x+d*A.w/2,x2=B.x-d*B.w/2,m=(x1+x2)/2;p=[[x1,A.y],[m,A.y],[m,B.y],[x2,B.y]]}
@@ -401,6 +401,8 @@ async function layout(G){
  if(G.nodes.every(n=>n.x!=null&&n.y!=null)){G.edges.forEach(cubic);frameFromMembers(G);G.auto=false;return}
  G.auto=true;
  try{await loadDagre()}catch(e){G.simple=true;fallbackLayout(G);return}
+ /* a viewer may load dagre and still fail running it (sandboxed phone viewers do): draw the plain layout instead of nothing */
+ try{
  const g=new dagre.graphlib.Graph({compound:true,multigraph:true});
  g.setGraph({rankdir:'TB',nodesep:26,ranksep:46,edgesep:10,marginx:20,marginy:20});
  G.groups.forEach(gr=>g.setNode('__'+gr.id,{}));
@@ -409,10 +411,11 @@ async function layout(G){
  G.groups.forEach(gr=>gr.nodes.forEach(id=>{if(!g.parent(id))g.setParent(id,'__'+gr.id)}));
  G.edges.forEach(e=>g.setEdge(e.s,e.t,{minlen:1},String(e.i)));
  dagre.layout(g);
- G.nodes.forEach(n=>{const o=g.node(n.id);n.x=o.x;n.y=o.y});
+ G.nodes.forEach(n=>{const o=g.node(n.id);if(!o||!Number.isFinite(o.x)||!Number.isFinite(o.y))throw new Error('dagre: '+n.id);n.x=o.x;n.y=o.y});
  G.edges.forEach(e=>{const o=g.edge(e.s,e.t,String(e.i))||{};const pts=(o.points||[]).map(p=>[p.x,p.y]);
   e.pts=pts;e.path=smooth(pts.length>1?pts:[[e.S.x,e.S.y],[e.T.x,e.T.y]]);e.m=pts.length?(pts.length%2?pts[(pts.length-1)/2]:[(pts[pts.length/2-1][0]+pts[pts.length/2][0])/2,(pts[pts.length/2-1][1]+pts[pts.length/2][1])/2]):[(e.S.x+e.T.x)/2,(e.S.y+e.T.y)/2]});
  G.groups.forEach(gr=>{const o=g.node('__'+gr.id);gr.box=o&&Number.isFinite(o.width)?[o.x-o.width/2-6,o.y-o.height/2-30,o.x+o.width/2+6,o.y+o.height/2+6]:null});
+ }catch(e){console.warn('dagre layout failed; plain layout',e);G.nodes.forEach(n=>{n.x=n.y=undefined});G.groups.forEach(gr=>gr.box=null);G.simple=true;fallbackLayout(G)}
 }
 
 /* ---------- render ---------- */

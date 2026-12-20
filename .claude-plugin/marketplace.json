@@ -16,7 +16,7 @@
       "name": "graph-explorer",
       "source": "./plugins/graph-explorer",
       "description": "Turns a complex algorithm or system into an interactive node-edge graph page, with an optional role experience that tells one incident scene by scene, and a notebook for the reader's questions.",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "name": "pstack",
