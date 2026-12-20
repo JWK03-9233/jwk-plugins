@@ -1,0 +1,54 @@
+{
+  "questions": [
+    {
+      "id": "q1", "type": "choice", "facts": ["fresh-3"],
+      "prompt": "응답에 max-age=60, s-maxage=600이 함께 있다. CDN은 이 응답을 몇 초 동안 신선하다고 볼까?",
+      "answer": "600초",
+      "distractors": [
+        { "text": "60초", "why": "60초는 브라우저 같은 개인 캐시에 적용된다." },
+        { "text": "660초", "why": "두 값은 더하지 않는다. 공유 캐시는 s-maxage 하나만 따른다." },
+        { "text": "0초", "why": "두 지시어는 충돌하지 않는다. 적용되는 캐시가 다르다." }
+      ],
+      "explain": "CDN은 공유 캐시라서 s-maxage가 max-age보다 우선한다."
+    },
+    {
+      "id": "q2", "type": "ox", "facts": ["fresh-2"],
+      "prompt": "max-age는 브라우저가 응답을 받은 순간부터 센다.",
+      "answer": false,
+      "explain": "응답이 만들어진 시점부터 센다."
+    },
+    {
+      "id": "q3", "type": "choice", "facts": ["directive-2"],
+      "prompt": "계좌 잔액 응답을 어떤 캐시에도 남기고 싶지 않다. 무엇을 쓸까?",
+      "answer": "no-store",
+      "distractors": [
+        { "text": "no-cache", "why": "no-cache는 저장을 허용한다. 다시 쓰기 전에 확인하게 할 뿐이다." },
+        { "text": "private", "why": "private은 공유 캐시만 막는다. 브라우저에는 남을 수 있다." },
+        { "text": "max-age=0", "why": "max-age는 신선한 기간을 정할 뿐 저장을 막지 않는다." }
+      ],
+      "explain": "저장 자체를 막는 지시어는 no-store다."
+    },
+    {
+      "id": "q4", "type": "ox", "facts": ["directive-1"],
+      "prompt": "no-cache가 붙은 응답도 브라우저에 저장될 수 있다.",
+      "answer": true,
+      "explain": "저장은 가능하다. 다만 다시 쓰기 전에 매번 서버에 확인한다."
+    },
+    {
+      "id": "q5", "type": "order", "facts": ["validate-2", "validate-3"],
+      "prompt": "오래된 응답의 내용이 바뀌지 않았다. 재검증 과정을 순서대로 놓아 보자.",
+      "steps": ["저장된 응답이 오래됐음을 안다", "If-None-Match에 ETag를 담아 보낸다", "서버가 304로 답한다", "저장된 본문을 다시 쓴다"],
+      "explain": "304에는 본문이 없으므로 캐시가 가진 본문을 다시 쓴다."
+    },
+    {
+      "id": "q6", "type": "choice", "facts": ["standard-1"],
+      "prompt": "블로그 글이 HTTP 캐시의 근거로 RFC 7234를 든다. 지금 확인할 문서는?",
+      "answer": "RFC 9111",
+      "distractors": [
+        { "text": "RFC 2616", "why": "1999년 문서로, RFC 7234보다 먼저 나왔다." },
+        { "text": "RFC 7234", "why": "2022년에 RFC 9111로 대체됐다." }
+      ],
+      "explain": "RFC 9111이 RFC 7234를 대체한 현재 표준이다."
+    }
+  ]
+}
