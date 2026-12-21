@@ -9,7 +9,7 @@ Answer the user's question about pstack, hand them a prompt they can send, and l
 
 A message that asks for work, such as "use pstack to fix this bug", is not a help question. Read [`poteto-mode`](../poteto-mode/SKILL.md) and do the work under it.
 
-This file maps questions to the installed skills and playbooks that own the answers. Read the matching source before answering. Its instructions take precedence over this map and any upstream guide, which may differ from this port. The local links point into the installed plugin, so give the user the file's public copy: `https://github.com/JWK03-9233/pstack_custom/blob/main/plugins/pstack/` followed by its path relative to the plugin root.
+This file maps questions to the installed skills and playbooks that own the answers. Read the matching source before answering. Its instructions take precedence over this map and any upstream guide, which may differ from this port. The local links point into the installed plugin, so give the user the file's public copy: `https://github.com/JWK03-9233/jwk-plugins/blob/main/plugins/pstack/` followed by its path relative to the plugin root.
 
 ## Find out what they need
 
@@ -34,9 +34,9 @@ When the model sheet is missing and it matters, ask whether the user wants to pi
 
 ## Get set up
 
-1. Read the install section in the [README](https://github.com/JWK03-9233/pstack_custom/blob/main/README.md#install), then give the install command.
+1. Read the install section in the [README](https://github.com/JWK03-9233/jwk-plugins/blob/main/README.md#설치), then give the install command.
 2. Read [`/setup-pstack`](../setup-pstack/SKILL.md) before explaining model choices, effort, sheet loading, or automatic routing. To turn the routing hook off, use the `session hook: off` line in the sheet. In a Claude Code cloud session, where the sheet does not persist, set `PSTACK_SESSION_HOOK=off` in the cloud environment instead. After the model sheet, it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
-3. Offer a first task prompt with a goal and a check that can pass or fail, per [`references/prompting.md`](references/prompting.md). Use the invocation syntax from the [slash-command reference](https://github.com/JWK03-9233/pstack_custom/blob/main/docs/reference.md#slash-commands).
+3. Offer a first task prompt with a goal and a check that can pass or fail, per [`references/prompting.md`](references/prompting.md). Use the invocation syntax from the [plugin README](https://github.com/JWK03-9233/jwk-plugins/blob/main/plugins/pstack/README.md#what-it-contains) (`/pstack:<name>`).
 
 If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and review panels. Rerun `/setup-pstack` and pick a lower effort or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which costs less when the chat runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/poteto-mode` for work that needs rigor.
 

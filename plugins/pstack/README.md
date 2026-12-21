@@ -17,10 +17,9 @@ pstack has no server or telemetry. Anything its skills ask your agent to read, i
 
 ## Links
 
-- [Skills, slash commands, automatic routing, and model configuration](https://github.com/JWK03-9233/pstack_custom/blob/main/docs/reference.md)
-- [Issues and support](https://github.com/JWK03-9233/pstack_custom/issues)
-- [Security policy](https://github.com/JWK03-9233/pstack_custom/blob/main/SECURITY.md)
+- Skills, slash commands, automatic routing, and model configuration: run `/pstack:poteto-help`
+- [Issues and support](https://github.com/JWK03-9233/jwk-plugins/issues)
 
 ## License
 
-MIT for this port and its additions, © 2026 Michael Denyer. Original pstack © 2026 Lauren Tan; imported cursor-team-kit skills © 2026 Cursor. See [NOTICE.md](https://github.com/JWK03-9233/pstack_custom/blob/main/NOTICE.md).
+MIT for this port and its additions, © 2026 Michael Denyer. Original pstack © 2026 Lauren Tan; imported cursor-team-kit skills © 2026 Cursor. See [LICENSE](LICENSE).

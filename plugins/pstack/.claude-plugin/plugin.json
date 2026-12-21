@@ -7,8 +7,8 @@
     "name": "Michael Denyer",
     "url": "https://github.com/michael-denyer"
   },
-  "homepage": "https://github.com/JWK03-9233/pstack_custom",
-  "repository": "https://github.com/JWK03-9233/pstack_custom",
+  "homepage": "https://github.com/JWK03-9233/jwk-plugins/tree/main/plugins/pstack",
+  "repository": "https://github.com/JWK03-9233/jwk-plugins",
   "license": "MIT",
   "keywords": [
     "pstack",
