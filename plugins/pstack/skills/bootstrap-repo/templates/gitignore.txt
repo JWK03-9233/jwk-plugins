@@ -1,0 +1,11 @@
+# 로컬 도구 폴더는 무시하되 pstack 프로젝트 플레이북은 커밋한다
+.agents/*
+!.agents/playbooks/
+# pstack 하위 에이전트 worktree
+.claude/worktrees/
+# show-me-your-work 실행 기록 (커밋해야 하는 저장소는 이 줄을 뺀다)
+.audit/
+
+| 브랜치 | 마지막 커밋 | 내용 | 상태 |
+|---|---|---|---|
+
