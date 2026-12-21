@@ -1,28 +1,27 @@
-# 넘김 — YYYY-MM-DD, <한 줄 요약>
+# Handoff — YYYY-MM-DD, <one-line summary>
 
-새 세션은 이 문서 하나로 시작한다.
+A new session starts from this document alone.
 
-## 1. 사람이 정한 것
-- <결정> (<누가>, <날짜>, 원래 말: "<인용>")
+## 1. Decided by a person
+- <decision> (<who>, <date>, original words: "<quote>")
 
-## 2. 지금 상태
-- 운영: <버전, 커밋, 태그>
-- 알려진 위험: <사용자가 지금 겪는 것>
+## 2. Current state
+- Production: <version, commit, tag>
+- Known risks: <what users hit right now>
 
-## 3. 할 일 (이 순서)
-1. <일> — 끝난 기준: <화면에서 보이는 결과>. 남은 것: <…>
+## 3. Next steps, in order
+1. <task>. Done when: <result visible in the app>. Left: <…>
 2. …
 
-## 4. 저장된 작업
-| 브랜치 | 마지막 커밋 | 내용 | 상태 |
+## 4. Saved work
+| Branch | Last commit | Content | State |
 |---|---|---|---|
 
-## 5. 다른 세션에 부탁 / 받은 부탁
-- <날짜> <누구에게>: <무엇을>, <어느 커밋>
+## 5. Requests to and from other sessions
+- <date> <to whom>: <what>, <which commit>
 
-## 6. 명령
-- 검사: <…>  배포: <…>  주의: <동시에 돌리면 안 되는 것>
+## 6. Commands
+- Gates: <…>  Deploy: <…>  Never together: <…>
 
-## 7. 사람이 아직 정하지 않은 것
-- <질문> — 추천: <…>
-
+## 7. Still open for a person
+- <question>. Recommended: <…>

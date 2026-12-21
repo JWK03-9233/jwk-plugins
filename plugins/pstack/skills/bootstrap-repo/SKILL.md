@@ -7,7 +7,7 @@ description: "Set up a repository so pstack runs follow its rules: the decisions
 
 pstack's defaults assume a repository with PRs, remote CI, and no rules of its own. Its subagents follow `poteto-mode/worker.md`, which defers to the repository's instructions only where they exist. This skill writes those instructions, so every run and every subagent works to the repository's bar instead of pstack's defaults.
 
-Work in the repository root (`git rev-parse --show-toplevel`). Write in the language the repository's existing instructions use. The templates are in Korean; translate them when the repository uses another language.
+Work in the repository root (`git rev-parse --show-toplevel`). The templates are in English. Write the files in the language the repository's existing instructions use, translating the templates when it is another language.
 
 ## 1. Audit what exists
 

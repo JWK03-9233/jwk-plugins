@@ -1,24 +1,21 @@
-# NNNN. <제목>
+# NNNN. <Title>
 
-- 날짜: YYYY-MM-DD
-- 상태: 제안 / 결정 / 대체됨(→ NNNN)
-- 정한 사람: <이름> — 원래 말: "<인용>" (<어디서: 대화·PR·이슈 링크>)
+- Date: YYYY-MM-DD
+- Status: proposed / decided / superseded by NNNN
+- Decided by: <name>, original words: "<quote>" (<where: chat, PR or issue link>)
 
-## 맥락
-무엇이 문제였나. 어떤 제약이 있었나.
+## Context
+What the problem was, and the constraints.
 
-## 결정
-무엇을 하기로 했나. 한두 문장.
+## Decision
+What we chose, in one or two sentences.
 
-## 버린 대안
-- <대안>: 버린 이유
-- <대안>: 버린 이유
+## Rejected alternatives
+- <alternative>: why it was rejected
+- <alternative>: why it was rejected
 
-## 지키는 장치
-이 결정을 강제하는 시험·린트·타입의 위치 (없으면 "없음 — 사람이 지킨다")
+## Enforcement
+Where a test, lint or type enforces this decision ("none: a person keeps it" when nothing does).
 
-## 근거
-커밋, PR, 실행 기록(.audit/…tsv의 줄), 측정 결과
-
-- 검사: <…>  배포: <…>  주의: <동시에 돌리면 안 되는 것>
-
+## Evidence
+Commits, PRs, decision-trail rows (.audit/<task>.tsv), measurements.

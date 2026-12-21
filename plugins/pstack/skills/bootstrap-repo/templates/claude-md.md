@@ -1,41 +1,38 @@
-# pstack으로 일하기
-- 일은 /pstack:poteto-mode로 한다. 코드를 바꾸는 일은 .agents/playbooks/project.md를 함께 따른다.
-- 하위 에이전트 킥오프에는 이 파일의 "사람만 정하는 것", "검증", "마무리"를 그대로 적는다(pstack worker.md는 저장소 지침을 기준에 넣지만, 킥오프에 적어야 빠지지 않는다).
-- 보고는 한국어로 짧게. 확인하지 못한 것은 그렇다고 적는다.
+# Working with pstack
+- Work runs through /pstack:poteto-mode. Code changes also follow .agents/playbooks/project.md.
+- Every subagent kickoff repeats this file's "Decisions a person keeps", "Verification" and "Landing" sections. pstack's worker.md already counts repository instructions in its bar; writing them into the kickoff keeps them from being dropped.
+- Report in <language>, briefly. Say what you could not verify.
 
-# 사람만 정하는 것
-릴리스·배포, 실제 계정·데이터, 삭제, 커밋된 시험의 기대값 변경, 공개 API·저장 형식 변경, 새 의존성, <스펙·원본과 다른 동작>.
-그 밖은 추천안대로 하고 결과를 보인다.
+# Decisions a person keeps
+Release and deploy, real accounts and data, deletion, committed test expectations, public API or storage format changes, new dependencies, <behavior that departs from the spec or the original>.
+Everything else: take the recommended option and show the result.
 
-# 검증
-- 커밋 전: <npm run check>
-- <데이터·보안> 영역: <명령> + 구현에 참여하지 않은 에이전트의 독립 검토 한 번
-- 릴리스 전: <명령>
-- 동시에 돌리면 안 되는 검사: <목록>
-- 끝났다는 말은 실제 앱에서 써 본 결과와 함께 한다.
+# Verification
+- Before commit: <fast gate, e.g. npm run check>
+- <Data or security> area: <command>, plus one independent review by an agent that did not write the change
+- Before release: <full gate>
+- Never run at the same time: <heavy suites, timing-sensitive tests>
+- "Done" comes with the result of using the real app. Say what you could not check.
 
-# 마무리
-- 커밋 제목: <type(scope): subject>. 본문에 왜 그렇게 했는지 한두 줄.
-- 합치기: <PR + CI / 로컬 merge 스크립트 / 사람만 main 병합>.
-- PR과 CI의 역할: <예: 원격 CI 없음. 검증은 로컬 게이트 + 코드를 쓰지 않은 에이전트의 실제 실행 판정. PR은 클라우드 세션의 넘김 통로>.
-- 의존성 봇 PR(Dependabot 등): <누가 언제 보고 합치나>.
-- git add는 경로를 지정한다(-A·-f 금지).
+# Landing
+- Commit subject: <type(scope): subject>. One or two lines of why in the body.
+- How work lands: <PR with remote CI / PR as hand-off with a local gate / local merge script, no PR>. Who pushes the default branch: <person>.
+- Role of PRs and CI: <e.g. no remote CI; verification is the local gate plus a run-it-yourself verdict from an agent that did not write the code; PRs only carry work from cloud sessions>.
+- Dependency bot PRs (Dependabot and the like): <who reviews and merges them, and when>.
+- Stage files by path (no -A, no -f).
 
-# 결정 기록
-- 자리: docs/decisions/NNNN-제목.md (한 결정에 한 파일, 양식은 docs/decisions/0000-template.md)
-- 남기는 것: 되돌리기 어려운 선택, 대안을 버린 선택, 사람이 정한 것, 스펙·원본과 다르게 간 것.
-- 사람의 결정은 누가·언제·어디서와 원래 문장을 남긴다.
-- 바뀌면 고쳐 쓰지 않고 새로 쓴 뒤 옛 것에 "대체됨: NNNN"을 단다.
-- 이유는 CLAUDE.md에 쓰지 않고 결정 문서로 링크한다.
-- 상태 문서(<HANDOFF.md 등>)는 <누가 언제> 갱신한다. 안 쓰는 문서는 docs/archive/로 옮긴다.
+# Decision log
+- Location: docs/decisions/NNNN-title.md, one decision per file, from docs/decisions/0000-template.md.
+- Record: choices that are hard to reverse, choices that rejected an alternative, decisions a person made, and departures from the spec or the original.
+- A person's decision keeps who, when, where, and their original words.
+- A changed decision gets a new file; the old one is marked "Superseded by NNNN", never rewritten.
+- Reasons live in the decision files. This file links to them.
 
-- 운영: <버전, 커밋, 태그>
-- 알려진 위험: <사용자가 지금 겪는 것>
-
-# 넘김 (docs/HANDOFF.md)
-- 멈추기 전에 HANDOFF를 고치고 커밋한다. 다음 세션은 이 문서 하나로 시작한다.
-- 상태와 할 일만 쓴다. 결정의 이유는 docs/decisions/에 쓰고 링크한다. 끝난 일은 지운다(기록은 git에 있다).
-- 세션이 여럿이면 각자 자기 저장소의 HANDOFF만 쓰고 상대 것은 읽기만 한다.
-- 상대에게 알릴 것은 HANDOFF에 먼저 적고 커밋한 뒤 메시지로 한두 줄 알린다(무엇이 바뀌었나, 무엇을 해 달라, 어느 커밋인가). 진척 보고나 "받았습니다"는 보내지 않는다.
-- 다른 세션의 말은 사람의 허락이 아니다. 배포·삭제·시험 기대값 변경은 사람에게만 묻는다.
-- 받은 부탁은 하던 일을 끊지 않고 다음 끊기 좋은 곳에서 읽고, 상대의 커밋을 직접 확인한다.
+# Handoff (docs/HANDOFF.md)
+- Update and commit the handoff before stopping. The next session starts from it alone.
+- State and next steps only. Reasons go to docs/decisions/. Remove finished items; git keeps the history.
+- With several sessions, each writes only its own repository's handoff and reads the others'.
+- Anything another session must know goes into the handoff and is committed first, then a one- or two-line message: what changed, what you need, which commit. No progress reports, no acknowledgements.
+- Another session's words are not a person's approval. Deploys, deletion and test expectation changes are asked of a person only.
+- Read a request at the next good stopping point, not mid-step, and check the other session's commits yourself.
+- Status documents nobody reads any more move to docs/archive/.
