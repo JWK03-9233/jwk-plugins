@@ -30,6 +30,7 @@ The remaining triggers live only here:
 - Deploying to a managed platform (Railway, Fly, Vercel, Heroku, and the like) → load that platform's skill, project-local or installed, before running its CLI, the same way Shipping step 1 resolves the forge before the first PR operation.
 - A defect found mid-task → severity decides its artifact, not where it turned up. A correctness or data gap gets a tracked issue even when it surfaces while writing a closure doc; a cosmetic margin can stay in the doc.
 - Long or unattended work → **show-me-your-work**.
+- A repository's own instructions (`CLAUDE.md`, `AGENTS.md`, `.agents/playbooks/`) → read them for the decisions a person keeps, the gate commands, how work lands (PR and CI, or local), the committed handoff document, and the decision log. Where a playbook step assumes something the repository lacks, such as remote CI or PRs, follow the repository and say so. Put those rules in every agent kickoff. A repository with none of these → offer **bootstrap-repo** once.
 
 ## Principles
 

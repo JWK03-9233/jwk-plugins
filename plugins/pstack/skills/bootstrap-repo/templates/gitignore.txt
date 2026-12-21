@@ -1,0 +1,7 @@
+# Local tool folder stays ignored, but pstack project playbooks are committed
+.agents/*
+!.agents/playbooks/
+# pstack subagent worktrees
+.claude/worktrees/
+# show-me-your-work decision trails (drop this line if the repository commits them)
+.audit/
