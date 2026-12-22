@@ -11,7 +11,7 @@ Quickcommand 하고 싶은 말  알맞은 명령을 추천하고, 고르면 실�
 
 | 묶음 | 명령어 |
 |---|---|
-| 이해 | Easy, Prereq, Algorithm, Forexample, Dissect, Proof |
+| 이해 | Easy, Prereq, Why, Algorithm, Forexample, Dissect, Proof |
 | 검증과 탐구 | Verify, Counter, Investigate |
 | 목표 | Aim → Roadmap 또는 Toolstack |
 | 이해 확인 | Testme, Teachback |
