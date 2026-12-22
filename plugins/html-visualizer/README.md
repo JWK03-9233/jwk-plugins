@@ -1,6 +1,6 @@
-# Understand Anything
+# HTML Visualizer
 
-무언가를 이해하기 위한 Claude Code 스킬 묶음입니다.
+배우고 싶은 내용을 HTML 페이지로 만들어 주는 Claude Code 스킬 묶음입니다.
 
 | 스킬 | 하는 일 | 필요한 것 |
 |---|---|---|
@@ -16,7 +16,7 @@ Claude Code에서 차례로 입력합니다.
 ```
 
 ```
-/plugin install understand-anything@jwk-plugins
+/plugin install html-visualizer@jwk-plugins
 ```
 
 ## study-quiz
@@ -41,7 +41,7 @@ Claude Code에서 차례로 입력합니다.
 - "Raft 탭에 리더가 죽는 상황을 역할 체험으로 만들어줘."
 - "이 질문의 답을 노트에 넣어줘. 왜 꼭 과반수여야 해?"
 
-예제를 바로 보려면 저장소의 `plugins/understand-anything` 폴더에서 두 명령을 차례로 실행하고 `demo/index.html`을 엽니다.
+예제를 바로 보려면 저장소의 `plugins/html-visualizer` 폴더에서 두 명령을 차례로 실행하고 `demo/index.html`을 엽니다.
 
 ```
 python skills/graph-explorer/scripts/new_project.py demo --title "예제" --examples

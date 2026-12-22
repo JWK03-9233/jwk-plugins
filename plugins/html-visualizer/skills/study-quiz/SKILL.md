@@ -10,9 +10,9 @@ argument-hint: <주제> [난이도, 문항 수, 참고 자료]
 
 1. 요청에서 주제, 학습자 수준, 문항 수, 참고 자료를 뽑는다. 빠진 값은 입문자, 8문항으로 둔다. 주제가 없을 때만 묻는다.
 2. 작업 폴더를 `study-quiz-out/<주제-slug>/`로 정한다. 미리 만들지 않는다. researcher가 파일을 쓸 때 생긴다.
-3. `understand-anything:researcher`를 실행한다. 1번의 값과 작업 폴더의 절대 경로를 준다.
+3. `html-visualizer:researcher`를 실행한다. 1번의 값과 작업 폴더의 절대 경로를 준다.
 4. `node "${CLAUDE_PLUGIN_ROOT}/skills/study-quiz/scripts/build.mjs" <작업 폴더>`를 실행한다. 오류가 나오면 출력을 그대로 researcher에게 돌려준다.
-5. `understand-anything:quiz-maker`를 실행한다. 학습자 수준, 문항 수, 작업 폴더의 절대 경로를 준다.
+5. `html-visualizer:quiz-maker`를 실행한다. 학습자 수준, 문항 수, 작업 폴더의 절대 경로를 준다.
 6. 4번 명령을 다시 실행한다. 오류는 quiz-maker에게 돌려준다. 통과하면 `index.html`이 생긴다.
 7. `index.html` 경로, 섹션 수, 문항 수를 알린다. `research.json`의 `gaps`가 비어 있지 않으면 함께 알린다.
 
