@@ -1,0 +1,9 @@
+{
+  "name": "understand-anything",
+  "version": "1.0.0",
+  "description": "이해를 돕는 스킬 묶음: 복잡한 시스템을 노드-엣지 그래프로 탐색하고, 주제를 조사해 학습 노트와 퀴즈를 만든다.",
+  "author": { "name": "JWK03-9233", "url": "https://github.com/JWK03-9233" },
+  "homepage": "https://github.com/JWK03-9233/jwk-plugins",
+  "repository": "https://github.com/JWK03-9233/jwk-plugins",
+  "keywords": ["graph", "visualization", "explainer", "learning", "role-play", "quiz"]
+}
