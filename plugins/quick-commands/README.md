@@ -6,17 +6,20 @@
 Easy                      직전 답변을 쉽게 다시 설명
 Prereq 훅과 서브에이전트    그 주제의 사전지식 표
 Commands                  명령어 목록
+Quickcommand 하고 싶은 말  알맞은 명령을 추천하고, 고르면 실행
 ```
 
 | 묶음 | 명령어 |
 |---|---|
-| 이해 | Easy, Prereq, Algorithm, Forexample, Dissect |
+| 이해 | Easy, Prereq, Algorithm, Forexample, Dissect, Proof |
 | 검증과 탐구 | Verify, Counter, Investigate |
 | 목표 | Aim → Howto 또는 Toolstack |
 | 이해 확인 | Testme, Teachback |
 | 정리 | Park, Where, Handoff |
 
 Aim은 목표를 정한 뒤 Howto나 Toolstack을 추천한다. "응"이나 명령어 이름으로 답하면 정한 목표로 이어진다.
+
+Quickcommand는 고른 명령의 파일만 읽는다. 훅은 이 플러그인의 `commands/*.md`를 읽는 것만 확인 창 없이 허용한다.
 
 ## 관리
 
