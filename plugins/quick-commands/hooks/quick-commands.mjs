@@ -14,12 +14,13 @@ function command(name) {
   };
 }
 
-// The command may follow a quote or a pasted block.
+// The command may follow a quote or a pasted block. /easy and /quick-commands:easy
+// also count: Claude Code does not always resolve the short form itself.
 function firstWord(message) {
   const leading = /^\s*(?:>.*(?:\n|$)|<([\w-]+)[^>]*>[\s\S]*?<\/\1[^>]*>)/;
   let text = message;
   while (leading.test(text)) text = text.replace(leading, "");
-  return text.match(/^\s*([a-z][\w-]*)(?=$|[\s:,.?!])/i)?.[1].toLowerCase();
+  return text.match(/^\s*(?:\/(?:quick-commands:)?)?([a-z][\w-]*)(?=$|[\s:,.?!])/i)?.[1].toLowerCase();
 }
 
 function context(input) {

@@ -12,12 +12,11 @@ Commands                  명령어 목록
 |---|---|
 | 이해 | Easy, Prereq, Algorithm, Forexample |
 | 검증과 탐구 | Verify, Counter, Investigate |
-| 목표 | Goal → Howto 또는 Toolstack |
+| 목표 | Aim → Howto 또는 Toolstack |
 | 이해 확인 | Testme, Teachback |
 | 정리 | Park, Where, Handoff |
 
-Goal은 목표를 정한 뒤 Howto나 Toolstack을 추천한다. "응"이나 명령어 이름으로 답하면 정한 목표로 이어진다.
-`/goal`은 Claude Code 내장 명령이므로 슬래시로는 `/quick-commands:goal`을 쓴다. 이때는 "응" 대신 `Howto`나 `Toolstack`을 입력해야 이어진다.
+Aim은 목표를 정한 뒤 Howto나 Toolstack을 추천한다. "응"이나 명령어 이름으로 답하면 정한 목표로 이어진다.
 
 ## 관리
 
