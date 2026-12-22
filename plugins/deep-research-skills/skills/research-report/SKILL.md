@@ -77,6 +77,8 @@ CATEGORY_MAPPING = {
 - Nested dict: Recursive formatting, display with semicolon or line breaks
 - Long text strings (over 100 chars): Add line breaks `<br>` or use blockquote format for readability
 
+**Sources**: When a JSON has a `sources` list, end that item with a source list: each URL once as a link, with its tier and the fields it supports. Do not repeat `sources` under "Other Info".
+
 **4. Extra Fields Collection**
 Collect fields that exist in JSON but not defined in fields.yaml, put in "Other Info" category. Note to filter:
 - Internal fields: `_source_file`, `uncertain`
