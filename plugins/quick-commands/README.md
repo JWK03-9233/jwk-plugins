@@ -15,7 +15,7 @@ Quickcommand 하고 싶은 말  알맞은 명령을 추천하고, 고르면 실�
 | 검증과 탐구 | Verify, Counter, Investigate |
 | 목표 | Aim → Roadmap 또는 Toolstack |
 | 이해 확인 | Testme, Teachback |
-| 정리 | Park, Where, Handoff, Wrapup |
+| 정리 | Park, Where, Handoff |
 
 Aim은 목표를 정한 뒤 Roadmap이나 Toolstack을 추천한다. "응"이나 명령어 이름으로 답하면 정한 목표로 이어진다.
 
