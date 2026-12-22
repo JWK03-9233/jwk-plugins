@@ -12,13 +12,15 @@ Commands                  명령어 목록
 |---|---|
 | 이해 | Easy, Prereq, Algorithm, Forexample |
 | 검증과 탐구 | Verify, Counter, Investigate |
-| 목표 | Howto, Toolstack |
+| 목표 | Aim → Howto 또는 Toolstack |
 | 이해 확인 | Testme, Teachback |
 | 정리 | Park, Where, Handoff |
 
+Aim은 목표를 정한 뒤 Howto나 Toolstack을 추천한다. "응"이나 명령어 이름으로 답하면 정한 목표로 이어진다.
+
 ## 관리
 
-- `commands/<이름>.md` 하나가 명령어 하나다. 파일을 추가하거나 지우면 명령어도 생기거나 없어진다. 이름은 영문 소문자로 쓰고, 맨 위에 `description`을 넣는다. `{대상}`은 명령어 뒤에 쓴 말을 뜻한다.
+- `commands/<이름>.md` 하나가 명령어 하나다. 파일을 추가하거나 지우면 명령어도 생기거나 없어진다. 이름은 영문 소문자로 쓰고, 맨 위에 `description`을 넣는다. `{대상}`은 명령어 뒤에 쓴 말을 뜻한다. `next: howto, toolstack`처럼 적으면 이어서 실행할 명령의 프롬프트가 함께 들어간다.
 - `rules.md`는 모든 세션에 들어가는 공통 규칙과 기본 문체다. 명령어를 쓰지 않는 대화에도 적용된다.
 
 파일에 상태를 저장하지 않는다. Park 목록은 그 대화에만 있다.
