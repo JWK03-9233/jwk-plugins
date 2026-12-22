@@ -124,6 +124,27 @@ def validate_json(json_path, all_fields, required_fields, field_categories):
     }
 
 
+def check_sources(json_path, all_fields, strict):
+    """Return what is wrong with the `sources` list of one result file."""
+    with json_path.open(encoding="utf-8") as f:
+        data = json.load(f)
+    sources = data.get("sources")
+    if not isinstance(sources, list) or not sources:
+        return ["no `sources` list"]
+    problems, trusted = [], set()
+    for s in sources:
+        if not (isinstance(s, dict) and str(s.get("url", "")).startswith(("http://", "https://"))
+                and s.get("tier") in (1, 2, 3)):
+            problems.append(f"bad source entry: {s!r}")
+        elif s["tier"] < 3:
+            trusted.add(s.get("field"))
+        elif strict:
+            problems.append(f"tier 3 source in strict mode: {s['url']}")
+    unsourced = all_fields - trusted - set(data.get("uncertain") or []) - {"name", "category"}
+    problems += [f"no tier 1-2 source and not uncertain: {n}" for n in sorted(unsourced)]
+    return problems
+
+
 def print_result(result, verbose=True):
     status = "PASS" if result["valid"] else "FAIL"
     line = "=" * 60
@@ -156,6 +177,8 @@ def main():
     parser.add_argument("--json", "-j", type=str, nargs="*", help="JSON file paths to validate")
     parser.add_argument("--dir", "-d", type=str, help="Directory containing JSON files", default="results")
     parser.add_argument("--quiet", "-q", action="store_true", help="Show summary only")
+    parser.add_argument("--require-sources", action="store_true", help="Every value needs a tier 1-2 source or must be uncertain")
+    parser.add_argument("--strict-sources", action="store_true", help="With --require-sources, reject tier 3 sources")
     args = parser.parse_args()
     fields_path = Path(args.fields)
     if not fields_path.exists():
@@ -184,7 +207,16 @@ def main():
             continue
         result = validate_json(json_path, all_fields, required_fields, field_categories)
         results.append(result)
+        problems = []
+        if args.require_sources or args.strict_sources:
+            problems = check_sources(json_path, all_fields, args.strict_sources)
+        if problems:
+            result["valid"] = False
         print_result(result, verbose=not args.quiet)
+        if problems:
+            print(f"\n[FAIL] Sources ({len(problems)}):")
+            print("\n".join(f"  - {p}" for p in problems))
+
     line = "=" * 60
     print(f"\n{line}")
     print("Summary")

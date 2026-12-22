@@ -36,6 +36,7 @@ Find `*/outline.yaml` file in current working directory, read items list, execut
 - `{output_dir}`: execution.output_dir from outline.yaml (default: ./results)
 - `{fields_path}`: absolute path to {topic}/fields.yaml
 - `{output_path}`: absolute path to {output_dir}/{item_name_slug}.json (slugify item_name: replace spaces with _, remove special chars)
+- `{source_rule}` and `{strict_flag}`: by default `Tier 3 may support a value only if you also mark that field uncertain` and an empty string. When the user asks for trusted sources only (for example `/research-deep 신뢰 자료만`), `Do not use or list tier 3 sources at all` and `--strict-sources`
 
 **Hard Constraint**: The following prompt must be strictly reproduced, only replacing variables in {xxx}, do not modify structure or wording.
 
@@ -53,12 +54,17 @@ Read {fields_path} to get all field definitions
 3. Add uncertain array at the end of JSON, listing all uncertain field names
 4. Write all field values in {language}. Keep JSON keys and [uncertain] in English
 
+## Sources
+Follow the source tiers in your instructions (tier 1 first). {source_rule}.
+Add a top-level `sources` list to the JSON, one entry per field and page, one entry per field and page, each with the keys `field` (field name), `url`, and `tier` (1, 2, or 3)
+Every field except name and category needs a tier 1 or 2 source, or must be listed in `uncertain`.
+
 ## Output Path
 {output_path}
 
 ## Validation
 After completing JSON output, run validation script to ensure complete field coverage:
-python "${CLAUDE_PLUGIN_ROOT}/skills/research/validate_json.py" -f {fields_path} -j {output_path}
+python "${CLAUDE_PLUGIN_ROOT}/skills/research/validate_json.py" -f {fields_path} -j {output_path} --require-sources {strict_flag}
 Task is complete only after validation passes.
 """
 ```
@@ -79,12 +85,17 @@ Read {project_dir}/fields.yaml to get all field definitions
 3. Add uncertain array at the end of JSON, listing all uncertain field names
 4. Write all field values in Korean. Keep JSON keys and [uncertain] in English
 
+## Sources
+Follow the source tiers in your instructions (tier 1 first). Tier 3 may support a value only if you also mark that field uncertain.
+Add a top-level `sources` list to the JSON, one entry per field and page, one entry per field and page, each with the keys `field` (field name), `url`, and `tier` (1, 2, or 3)
+Every field except name and category needs a tier 1 or 2 source, or must be listed in `uncertain`.
+
 ## Output Path
 {project_dir}/results/GitHub_Copilot.json
 
 ## Validation
 After completing JSON output, run validation script to ensure complete field coverage:
-python "${CLAUDE_PLUGIN_ROOT}/skills/research/validate_json.py" -f {project_dir}/fields.yaml -j {project_dir}/results/GitHub_Copilot.json
+python "${CLAUDE_PLUGIN_ROOT}/skills/research/validate_json.py" -f {project_dir}/fields.yaml -j {project_dir}/results/GitHub_Copilot.json --require-sources
 Task is complete only after validation passes.
 ```
 
