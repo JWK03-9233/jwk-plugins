@@ -1,5 +1,5 @@
 ---
-description: 목표에서 거꾸로 내려와 필요한 지식만 탐색
+description: 목표에서 거꾸로 내려와 할 일과 필요한 지식을 단계로 정리
 argument-hint: "[이루려는 목표]"
 disable-model-invocation: true
 ---
