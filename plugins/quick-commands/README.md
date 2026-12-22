@@ -10,7 +10,7 @@ Commands                  명령어 목록
 
 | 묶음 | 명령어 |
 |---|---|
-| 이해 | Easy, Prereq, Algorithm, Forexample |
+| 이해 | Easy, Prereq, Algorithm, Forexample, Dissect |
 | 검증과 탐구 | Verify, Counter, Investigate |
 | 목표 | Aim → Howto 또는 Toolstack |
 | 이해 확인 | Testme, Teachback |
