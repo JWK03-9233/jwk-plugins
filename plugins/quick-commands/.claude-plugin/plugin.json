@@ -1,6 +1,6 @@
 {
   "name": "quick-commands",
-  "version": "0.8.10",
+  "version": "0.8.11",
   "description": "자주 쓰는 프롬프트를 단어 하나로 부르는 명령어 모음. Easy, Prereq, Verify, Roadmap 등.",
   "author": { "name": "JWK03-9233", "url": "https://github.com/JWK03-9233" }
 }
