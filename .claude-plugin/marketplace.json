@@ -23,6 +23,12 @@
       "source": "./plugins/pstack",
       "description": "If you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence. Original pstack by Lauren Tan (poteto).",
       "version": "1.2.0"
+    },
+    {
+      "name": "deep-research-skills",
+      "source": "./plugins/deep-research-skills",
+      "description": "두 단계 심층 조사: 조사 목록을 만들고 항목별 병렬 에이전트로 조사해 보고서를 만든다. 원저작 Weizhena/Deep-Research-skills (MIT).",
+      "version": "0.2.0"
     }
   ]
 }
