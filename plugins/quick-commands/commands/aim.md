@@ -1,8 +1,8 @@
 ---
-description: 목표를 구체적으로 파악해 정하고 Howto나 Toolstack으로 연결
+description: 목표를 구체적으로 파악해 정하고 Roadmap이나 Toolstack으로 연결
 argument-hint: "[하고 싶은 것]"
 disable-model-invocation: true
-next: howto, toolstack
+next: roadmap, toolstack
 ---
 
 {대상}에서 사용자가 정말 이루려는 목표를 파악하고, 함께 한 문장으로 정하라.
@@ -27,7 +27,7 @@ next: howto, toolstack
 
 ## 3. 연결
 확정한 목표 바로 아래에 다음 명령 하나를 이유 한 줄과 함께 추천하고, 이어서 할지 묻는다.
-- Howto: 무엇을 어떤 순서로 하고 무엇을 알아야 하는지 모를 때
+- Roadmap: 무엇을 어떤 순서로 하고 무엇을 알아야 하는지 모를 때
 - Toolstack: 할 일은 알지만 어떤 도구나 방식을 쓸지 고민일 때
 - 둘 다 필요 없을 만큼 단순하면 추천하지 않고 첫 행동 하나만 제시한다.
 사용자가 목표를 고치면 2를 다시 보여준다.

@@ -45,7 +45,7 @@ function context(input) {
   });
   // A reply such as "yes" names no command, so the prompts it may lead to are added now.
   const followUps = next.map((n) => `\n\n[이어질 명령: ${n}] 사용자가 이어가기로 한 뒤에만 실행한다.\n${command(n).prompt}`);
-  return `[quick-commands: ${word}] 첫 단어는 명령이고 뒤의 말은 질문이라도 모두 {대상}이다. 첫 단어가 영어 문장의 일부일 때만(예: "Where is the config?") 이 프롬프트를 무시한다.\n${prompt}${followUps.join("")}`;
+  return `[quick-commands: ${word}] 첫 단어는 명령이고 뒤의 말은 질문이라도 모두 {대상}이다. 단, 첫 단어가 영어 문장의 일부이거나(예: "Where is the config?") 명령어 자체의 이름, 기능, 수정에 대한 말이면(예: "easy 이름 바꾸자") 이 프롬프트를 무시하고 그 말에 답한다.\n${prompt}${followUps.join("")}`;
 }
 
 const input = JSON.parse(readFileSync(0, "utf8"));
