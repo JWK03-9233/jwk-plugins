@@ -11,7 +11,7 @@ Quickcommand 하고 싶은 말  알맞은 명령을 골라 바로 실행. 말이
 
 | 묶음 | 명령어 |
 |---|---|
-| 이해 | Easy, Prereq, Why, Algorithm, Forexample, Dissect, Proof |
+| 이해 | Easy, Prereq, Why, Algorithm, Forexample, Dissect, Deepdive, Proof |
 | 검증과 탐구 | Verify, Counter, Investigate |
 | 목표 | Aim → Roadmap 또는 Toolstack |
 | 이해 확인 | Testme, Teachback |
@@ -20,6 +20,8 @@ Quickcommand 하고 싶은 말  알맞은 명령을 골라 바로 실행. 말이
 Aim은 목표를 정한 뒤 Roadmap이나 Toolstack을 추천한다. "응"이나 명령어 이름으로 답하면 정한 목표로 이어진다.
 
 Quickcommand는 `quickcommand로 이거 쉽게 설명해줘`, `이거 퀵커맨드로 검증해줘`처럼 문장 안에 써도 된다. 고른 명령은 답의 첫 줄에 나온다.
+
+Deepdive는 명령어를 쓰지 않아도 깊이 있는 설명을 요청하면 Claude가 스스로 부를 수 있다. 나머지는 직접 부를 때만 실행된다.
 
 Quickcommand는 고른 명령의 파일만 읽는다. 훅은 이 플러그인의 `commands/*.md`를 읽는 것만 확인 창 없이 허용한다.
 
