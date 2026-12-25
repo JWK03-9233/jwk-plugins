@@ -1,6 +1,7 @@
 // SessionStart: adds rules.md. UserPromptSubmit: when the message starts with
-// the name of a file in commands/, adds that file's prompt. PreToolUse: lets
-// Claude read those files, which lie outside the project, without asking.
+// the name of a file in commands/, or asks for something "quickcommand로", adds
+// that file's prompt. PreToolUse: lets Claude read those files, which lie outside
+// the project, without asking.
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -28,12 +29,21 @@ function firstWord(message) {
   return text.match(/^\s*(?:\/(?:quick-commands:)?)?([a-z][\w-]*)(?=$|[\s:,.?!])/i)?.[1].toLowerCase();
 }
 
+// "quickcommand로 쉽게 설명해줘" asks for routing wherever it stands in the message.
+function asksForRouting(message) {
+  const typed = message.replace(/<([\w-]+)[^>]*>[\s\S]*?<\/\1[^>]*>/g, "").replace(/^\s*>.*$/gm, "");
+  return /(?:quick[\s-]?commands?|퀵\s?커맨드)\s*로(?=$|[\s:,.?!])/i.test(typed);
+}
+
 const describe = (name) => `${name[0].toUpperCase()}${name.slice(1)}: ${command(name).description}`;
 
 function context(input) {
   if (input.hook_event_name === "SessionStart") return read("rules.md");
   const names = readdirSync(new URL("commands/", root)).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3));
-  const word = firstWord(input.prompt ?? "");
+  const message = input.prompt ?? "";
+  const first = firstWord(message);
+  const routed = first !== "commands" && !names.includes(first) && asksForRouting(message);
+  const word = routed ? "quickcommand" : first;
   if (word === "commands") {
     return `[quick-commands] 사용자가 명령어 목록을 요청했다. 아래 목록을 그대로 보여줘라.\n${names.map(describe).join("\n")}`;
   }
@@ -45,7 +55,10 @@ function context(input) {
   });
   // A reply such as "yes" names no command, so the prompts it may lead to are added now.
   const followUps = next.map((n) => `\n\n[이어질 명령: ${n}] 사용자가 이어가기로 한 뒤에만 실행한다.\n${command(n).prompt}`);
-  return `[quick-commands: ${word}] 첫 단어는 명령이고 뒤의 말은 질문이라도 모두 {대상}이다. 단, 첫 단어가 영어 문장의 일부이거나(예: "Where is the config?") 명령어 자체의 이름, 기능, 수정에 대한 말이면(예: "easy 이름 바꾸자") 이 프롬프트를 무시하고 그 말에 답한다.\n${prompt}${followUps.join("")}`;
+  const target = routed
+    ? "'quickcommand로'는 명령이고 메시지의 나머지는 모두 {대상}이다. 단,"
+    : "첫 단어는 명령이고 뒤의 말은 질문이라도 모두 {대상}이다. 단, 첫 단어가 영어 문장의 일부이거나(예: \"Where is the config?\")";
+  return `[quick-commands: ${word}] ${target} 명령어 자체의 이름, 기능, 수정에 대한 말이면(예: "easy 이름 바꾸자") 이 프롬프트를 무시하고 그 말에 답한다.\n${prompt}${followUps.join("")}`;
 }
 
 const input = JSON.parse(readFileSync(0, "utf8"));
