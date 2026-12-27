@@ -29,6 +29,12 @@
       "source": "./plugins/quick-commands",
       "description": "자주 쓰는 프롬프트를 단어 하나로 부르는 명령어 모음. Easy, Prereq, Verify, Roadmap 등.",
       "version": "0.10.0"
+    },
+    {
+      "name": "youtube-scripts",
+      "source": "./plugins/youtube-scripts",
+      "description": "유튜브 영상, 재생목록, 채널 URL을 분류하고 대화로 범위를 정한 뒤 자막을 마크다운으로 저장한다. Webshare 프록시를 지원한다.",
+      "version": "0.1.0"
     }
   ]
 }
