@@ -34,7 +34,7 @@ uv run "${CLAUDE_PLUGIN_ROOT}/skills/youtube-scripts/scripts/yt_scripts.py"
 사용자가 Webshare 키의 등록이나 변경을 요청할 때만 한다.
 
 1. 키를 채팅에 쓰지 말라고 먼저 알린다. PC에 입력 창이 뜨고, 값은 `~/youtube-scripts/.env`에만 저장된다고 설명한다.
-2. `YT setup-key`를 제한 시간 600초로 실행한다. 창에 Webshare 대시보드의 Proxy Username과 Proxy Password를 넣게 한다.
+2. `YT setup-key`를 제한 시간 600초로 실행한다. 이때만 `uv run` 뒤에 `--managed-python`을 붙인다. 시스템 Python에는 창을 띄우는 tkinter가 없을 수 있다. 창에 Webshare 대시보드의 Proxy Username과 Proxy Password를 넣게 한다.
 3. 창을 열 수 없다는 메시지가 나오면, 출력된 명령을 사용자가 자기 터미널에서 직접 실행하게 한다.
 4. `YT check`로 연결을 확인하고 결과만 알린다.
 
