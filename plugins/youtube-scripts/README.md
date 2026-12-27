@@ -29,7 +29,12 @@
 
 ## Webshare 키
 
-키는 채팅이 아니라 PC에 뜨는 입력 창에 넣습니다. 예전 `.env`가 있으면 `~/youtube-scripts/.env`로 복사해도 됩니다. 키가 없으면 본인 IP로 받습니다. 프록시는 자막 요청에만 쓰고, 영상 목록은 본인 IP로 조회합니다.
+키는 채팅에 쓰지 말고 둘 중 한 곳에 저장합니다.
+
+- **Claude 데스크톱 앱:** 환경 선택 메뉴에서 Local의 톱니바퀴를 눌러 `WEBSHARE_USERNAME`과 `WEBSHARE_PASSWORD`를 저장합니다. 암호화되어 저장되고, 새 세션부터 적용됩니다.
+- **`.env` 파일:** "Webshare 키 등록할래"라고 말하면 PC에 입력 창이 뜹니다. 터미널에서도 쓸 수 있고, 암호화되지 않습니다.
+
+예전 `.env`가 있으면 `~/youtube-scripts/.env`로 복사해도 됩니다. 키가 없으면 본인 IP로 받습니다. 프록시는 자막 요청에만 쓰고, 영상 목록은 본인 IP로 조회합니다.
 
 "Residential" 상품이 필요합니다. "Proxy Server"와 "Static Residential"은 맞지 않습니다.
 
