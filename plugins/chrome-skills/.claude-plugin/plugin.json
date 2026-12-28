@@ -1,0 +1,10 @@
+{
+  "name": "chrome-skills",
+  "displayName": "Chrome Skills",
+  "version": "0.1.0",
+  "description": "Claude in Chrome에서 쓰는 스킬 모음. chrome-save-text: 열린 페이지의 본문을 .txt 파일로 저장한다.",
+  "author": { "name": "JWK03-9233", "url": "https://github.com/JWK03-9233" },
+  "homepage": "https://github.com/JWK03-9233/jwk-plugins",
+  "repository": "https://github.com/JWK03-9233/jwk-plugins",
+  "keywords": ["chrome", "browser", "text", "txt"]
+}
