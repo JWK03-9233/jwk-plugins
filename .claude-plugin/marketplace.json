@@ -31,6 +31,12 @@
       "version": "0.10.0"
     },
     {
+      "name": "youtube-scripts",
+      "source": "./plugins/youtube-scripts",
+      "description": "유튜브 영상, 재생목록, 채널 URL을 분류하고 대화로 범위를 정한 뒤 자막을 마크다운으로 저장한다. Webshare 프록시를 지원한다.",
+      "version": "0.1.0"
+    },
+    {
       "name": "chrome-skills",
       "source": "./plugins/chrome-skills",
       "description": "Claude in Chrome에서 쓰는 스킬 모음. chrome-save-text: 열린 페이지의 본문을 .txt 파일로 저장한다.",
