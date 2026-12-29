@@ -1,8 +1,8 @@
 {
   "name": "youtube-scripts",
   "displayName": "YouTube Scripts",
-  "version": "0.1.0",
-  "description": "유튜브 영상, 재생목록, 채널 URL을 분류하고 대화로 범위를 정한 뒤 자막을 마크다운으로 저장한다. Webshare 프록시를 지원한다.",
+  "version": "0.2.0",
+  "description": "유튜브 영상, 재생목록, 채널 URL을 분류하고 대화로 범위를 정한 뒤 자막을 txt 파일로 저장한다. Webshare 프록시를 지원한다.",
   "author": { "name": "JWK03-9233", "url": "https://github.com/JWK03-9233" },
   "homepage": "https://github.com/JWK03-9233/jwk-plugins",
   "repository": "https://github.com/JWK03-9233/jwk-plugins",

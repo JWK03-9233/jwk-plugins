@@ -5,6 +5,7 @@ import os
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from types import SimpleNamespace as NS
 from unittest import mock
@@ -48,6 +49,11 @@ class Pick(unittest.TestCase):
         self.assertIs(s.pick([english, auto], ["en"]), english)
         self.assertIsNone(s.pick([auto], ["fr"]))
 
+    def test_dubbed_video_takes_the_original_audio_language(self):
+        english, korean, japanese = track("en", True), track("ko", True), track("ja", True)
+        self.assertIs(s.pick([english, korean, japanese], None, lambda: "ja"), japanese)
+        self.assertIs(s.pick([english, korean], None, lambda: None), korean)
+
 
 class Store(unittest.TestCase):
     def setUp(self):
@@ -85,9 +91,35 @@ class Store(unittest.TestCase):
 
     def test_same_title_keeps_both_files_and_rerun_fetches_nothing(self):
         self.assertEqual(self.run_cli("fetch", self.plan, "--tabs", "videos")[0], 0)
-        self.assertEqual(len(list(self.root.glob("scripts/채널/*.md"))), 2)
+        self.assertEqual(len(list(self.root.glob("scripts/채널/*.txt"))), 2)
         self.run_cli("fetch", self.plan, "--tabs", "videos")
         self.assertEqual(self.calls, [])
+
+    def test_another_language_is_fetched_again_and_paths_are_printed(self):
+        both = {A: [track("ko", False), track("en", False)]}
+        args = ("fetch", self.plan, "--ids", A)
+        self.run_cli(*args, "--lang", "en", answers=both)
+        out = self.run_cli(*args, "--lang", "ko", answers=both)[1]
+        self.assertEqual(self.calls, [A])
+        self.assertIn(f"[{A}].ko.txt", out)
+        self.assertNotIn("안녕하세요", out)
+        self.assertIn(f"[{A}].ko.txt", self.run_cli(*args, answers=both)[1])
+        self.assertEqual(self.calls, [])
+
+    def test_output_does_not_grow_with_the_number_of_videos(self):
+        videos = [{"id": f"{n:011}", "title": f"제목{n}", "tab": "videos", "duration": 1, "channel": "채널"}
+                  for n in range(250)]
+        self.plan.write_text(json.dumps({"sources": [{"n": 1, "videos": videos}]}), encoding="utf-8")
+        for args in (("fetch", self.plan, "--dry-run"), ("fetch", self.plan), ("fetch", self.plan)):
+            out = self.run_cli(*args)[1]
+            self.assertLessEqual(len(out.splitlines()), 6, out)
+            self.assertNotIn("제목", out)
+        newest = max(self.root.glob("exports/*.zip"))
+        with zipfile.ZipFile(newest) as z:
+            names = z.namelist()
+            listing = z.read("목록.txt").decode("utf-8").splitlines()
+        self.assertEqual((len(names), len(listing)), (251, 250))
+        self.assertTrue(listing[0].startswith("ok\t제목0\t"))
 
     def test_block_stops_at_once_and_resumes(self):
         code, out = self.run_cli("fetch", self.plan, answers={B: y.RequestBlocked(B)})
@@ -130,14 +162,14 @@ class Store(unittest.TestCase):
         self.run_cli("fetch", self.plan)
         self.assertNotIn(A, self.calls)
         self.assertEqual(self.run_cli("merge", self.plan, self.root / "all.md")[0], 0)
-        self.assertEqual((self.root / "all.md").read_text(encoding="utf-8").count("# 같은 제목?"), 2)
+        self.assertEqual((self.root / "all.md").read_text(encoding="utf-8").count("같은 제목?"), 2)
 
 
-class Markdown(unittest.TestCase):
+class Text(unittest.TestCase):
     def test_unpunctuated_captions_still_split(self):
-        text = s.to_markdown({"id": A, "title": "t", "channel": "c"},
+        text = s.to_text({"id": A, "title": "t", "channel": "c"},
                              [NS(text="말", start=i * 5, duration=5) for i in range(36)], "ko")
-        self.assertEqual(text.count("&t="), 3)
+        self.assertEqual(text.count("\n[00:"), 3)
 
 
 if __name__ == "__main__":
