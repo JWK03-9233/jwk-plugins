@@ -5,7 +5,7 @@
 """YouTube transcript collector. Run with: uv run yt_scripts.py <command>
 
   list [FILE|-] [--mixed video|playlist]  classify URLs, expand lists, write a plan
-  fetch PLAN [filters] [--dry-run]        save transcripts; rerun to resume
+  fetch PLAN [filters] [--dry-run]        save transcripts as txt; rerun to resume
   merge PLAN OUT [filters]                join saved transcripts into one file
   setup-key                               enter Webshare credentials in a local form
   check                                   test the connection with one video
@@ -21,6 +21,7 @@ import random
 import re
 import sys
 import time
+import zipfile
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -30,6 +31,8 @@ ENV, INDEX = ROOT / ".env", ROOT / "index.jsonl"
 KEYS = ("WEBSHARE_USERNAME", "WEBSHARE_PASSWORD")
 TABS = ("videos", "shorts", "streams")
 FORM_SECONDS = 540
+PROGRESS_EVERY = 100
+MAX_LOOSE_FILES = 5
 URL_RE = re.compile(r"(?:https?://)?(?:www\.|m\.|music\.)?(?:youtube\.com|youtu\.be)/[^\s<>\"'()\[\]]+")
 ID_RE = re.compile(r"[\w-]{11}")
 
@@ -219,7 +222,7 @@ def safe_name(text, limit=60):
     return re.sub(r"\s+", " ", text)[:limit].strip(" .") or "untitled"
 
 
-def to_markdown(video, segments, language):
+def to_text(video, segments, language):
     """Paragraphs end at a sentence after 20s, or at 60s when captions have no punctuation."""
     blocks, words, start = [], [], 0
     for seg in segments:
@@ -233,10 +236,10 @@ def to_markdown(video, segments, language):
     if words:
         blocks.append((start, " ".join(words)))
     url = f"https://www.youtube.com/watch?v={video['id']}"
-    lines = [f"# {video['title']}", "", f"- URL: {url}", f"- Channel: {video['channel']}", f"- Language: {language}", ""]
+    lines = [video["title"], f"URL: {url}", f"Channel: {video['channel']}", f"Language: {language}", ""]
     for start, text in blocks:
         s = int(start)
-        lines += [f"**[{s // 3600:02}:{s // 60 % 60:02}:{s % 60:02}]({url}&t={s}s)** {text}", ""]
+        lines += [f"[{s // 3600:02}:{s // 60 % 60:02}:{s % 60:02}] {text}", ""]
     return "\n".join(lines)
 
 
@@ -265,13 +268,29 @@ def make_api():
     return YouTubeTranscriptApi()
 
 
-def pick(transcripts, langs):
+def base(code):
+    return code.split("-")[0]
+
+
+def original_language(video_id):
+    """Language of the original audio, or None. Dubbed videos have auto captions in every dub."""
+    import yt_dlp
+    try:
+        with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True}) as ydl:
+            return ydl.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=False).get("language")
+    except Exception:  # only a hint; the fallback order still picks a track
+        return None
+
+
+def pick(transcripts, langs, original=lambda: None):
     """Requested languages first. Otherwise the spoken language, which the auto captions reveal."""
     ts = list(transcripts)
-    base = lambda t: t.language_code.split("-")[0]
-    spoken = [base(t) for t in ts if t.is_generated]
+    spoken = list(dict.fromkeys(base(t.language_code) for t in ts if t.is_generated))
+    if not langs and len(spoken) > 1:
+        wanted = [base(original() or ""), "ko", "en"]
+        spoken.sort(key=lambda code: wanted.index(code) if code in wanted else len(wanted))
     for lang in langs or spoken[:1] or ["ko", "en"]:
-        same = sorted((t for t in ts if base(t) == lang.split("-")[0]), key=lambda t: t.is_generated)
+        same = sorted((t for t in ts if base(t.language_code) == base(lang)), key=lambda t: t.is_generated)
         if same:
             return same[0]
     return None if langs else (ts[0] if ts else None)
@@ -282,7 +301,7 @@ def get_transcript(api, video_id, langs):
     import requests
     import youtube_transcript_api as y
     try:
-        chosen = pick(api.list(video_id), langs)
+        chosen = pick(api.list(video_id), langs, lambda: original_language(video_id))
         if chosen is None:
             return "no_transcript", None, None
         return "ok", chosen.fetch(), chosen.language_code
@@ -301,35 +320,66 @@ def get_transcript(api, video_id, langs):
 
 def cmd_fetch(a):
     videos, done = choose(a), load_index()
-    todo = [v for v in videos if v["id"] not in done
-            or (a.retry_failed and done[v["id"]]["status"] in ("no_transcript", "unavailable"))]
+    langs = a.lang.split(",") if a.lang else None
+
+    def wanted(video_id):
+        row = done.get(video_id)
+        if not row:
+            return True
+        if row["status"] == "ok":  # saved in another language than asked for now
+            return bool(langs) and base(row.get("language", "")) not in map(base, langs)
+        return a.retry_failed and row["status"] in ("no_transcript", "unavailable")
+
+    todo = [v for v in videos if wanted(v["id"])]
     print(f"selected {len(videos)}, already handled {len(videos) - len(todo)}, to fetch {len(todo)}")
     if a.dry_run or not todo:
-        for v in todo[:20]:
-            print(f"  {v['id']}  {v['title']}")
+        if not a.dry_run:
+            print_saved(videos)
         return
     prepare_root()
     api, counts, errors_in_row = make_api(), {}, 0
-    langs = a.lang.split(",") if a.lang else None
     for i, v in enumerate(todo, 1):
         try:
             status, segments, language = get_transcript(api, v["id"], langs)
         except Stop as e:
             raise Stop(f"{e}; stopped at {i}/{len(todo)}, {counts}. Rerun the same command to resume.") from None
         if status == "ok":
-            rel = Path("scripts") / safe_name(v["channel"]) / f"{safe_name(v['title'])} [{v['id']}].md"
-            write(ROOT / rel, to_markdown(v, segments, language))
-            record(v, status, path=rel.as_posix())
-        elif not status.startswith("error"):
+            rel = Path("scripts") / safe_name(v["channel"]) / f"{safe_name(v['title'])} [{v['id']}].{language}.txt"
+            write(ROOT / rel, to_text(v, segments, language))
+            record(v, status, path=rel.as_posix(), language=language)
+        elif not status.startswith("error") and done.get(v["id"], {}).get("status") != "ok":
             record(v, status)
         counts[status] = counts.get(status, 0) + 1
-        print(f"[{i}/{len(todo)}] {status}  {v['title']}", flush=True)
+        # One line per video would grow the agent's context with the channel size; index.jsonl has the details.
+        if i % PROGRESS_EVERY == 0 and i < len(todo):
+            print(f"progress: {i}/{len(todo)} {counts}", flush=True)
         errors_in_row = errors_in_row + 1 if status.startswith("error") else 0
         if errors_in_row == 5:
             raise Stop(f"5 errors in a row; {counts}")
         if i < len(todo):
             time.sleep(2 + random.random())
-    print(f"done: {counts}\nsaved in: {ROOT / 'scripts'}")
+    print(f"done: {counts}")
+    print_saved(videos)
+
+
+def print_saved(videos):
+    """What the agent hands to the user without reading it: a few files, or one zip of many."""
+    index = load_index()
+    saved = [(v, ROOT / index[v["id"]]["path"]) for v in videos if index.get(v["id"], {}).get("path")]
+    saved = [(v, path) for v, path in saved if path.exists()]
+    if len(saved) <= MAX_LOOSE_FILES:
+        for _, path in saved:
+            print(f"file: {path}")
+        return
+    out = ROOT / "exports" / f"{datetime.now():%Y%m%d-%H%M%S-%f}.zip"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    listing = [f"{index.get(v['id'], {}).get('status', 'not fetched')}\t{v['title']}\t"
+               f"https://www.youtube.com/watch?v={v['id']}" for v in videos]
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for _, path in saved:
+            z.write(path, path.relative_to(ROOT / "scripts").as_posix())
+        z.writestr("목록.txt", "\n".join(listing) + "\n")
+    print(f"file: {out}  ({len(saved)} transcripts)")
 
 
 def cmd_merge(a):
