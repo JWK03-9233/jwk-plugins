@@ -11,13 +11,15 @@ Quickcommand 하고 싶은 말  알맞은 명령을 골라 바로 실행. 말이
 
 | 묶음 | 명령어 |
 |---|---|
-| 이해 | Easy, Prereq, Why, Algorithm, Forexample, Dissect, Deepdive, Proof |
+| 이해 | Easy, Prereq, Why, Algorithm, Forexample, Dissect, Deepdive, Proof, Brief |
 | 검증과 탐구 | Verify, Counter, Investigate, Ladder |
 | 목표 | Aim → Roadmap 또는 Toolstack |
 | 이해 확인 | Testme, Teachback |
 | 정리 | Park, Where, Handoff |
 
 Aim은 목표를 정한 뒤 Roadmap이나 Toolstack을 추천한다. "응"이나 명령어 이름으로 답하면 정한 목표로 이어진다.
+
+Brief는 `Brief https://github.com/owner/repo`처럼 레포 주소를 주면 목적, 사용 흐름, 구조도, 스택, 연결 방식을 1~2쪽으로 정리한다.
 
 Ladder는 `Ladder oref0의 calculate.js`처럼 출발점을 주고 시작한다. 이후 `↓` `↑` `→` `?` `지도`만 보내며 움직인다. `아래` `위` `옆` `쉽게`로 써도 된다.
 
