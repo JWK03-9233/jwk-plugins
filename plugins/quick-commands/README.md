@@ -12,12 +12,14 @@ Quickcommand 하고 싶은 말  알맞은 명령을 골라 바로 실행. 말이
 | 묶음 | 명령어 |
 |---|---|
 | 이해 | Easy, Prereq, Why, Algorithm, Forexample, Dissect, Deepdive, Proof |
-| 검증과 탐구 | Verify, Counter, Investigate |
+| 검증과 탐구 | Verify, Counter, Investigate, Ladder |
 | 목표 | Aim → Roadmap 또는 Toolstack |
 | 이해 확인 | Testme, Teachback |
 | 정리 | Park, Where, Handoff |
 
 Aim은 목표를 정한 뒤 Roadmap이나 Toolstack을 추천한다. "응"이나 명령어 이름으로 답하면 정한 목표로 이어진다.
+
+Ladder는 `Ladder oref0의 calculate.js`처럼 출발점을 주고 시작한다. 이후 `↓` `↑` `→` `?` `지도`만 보내며 움직인다. `아래` `위` `옆` `쉽게`로 써도 된다.
 
 Quickcommand는 `quickcommand로 이거 쉽게 설명해줘`, `이거 퀵커맨드로 검증해줘`처럼 문장 안에 써도 된다. 고른 명령은 답의 첫 줄에 나온다.
 
