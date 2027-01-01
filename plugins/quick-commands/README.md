@@ -14,7 +14,7 @@ Quickcommand 하고 싶은 말  알맞은 명령을 골라 바로 실행. 말이
 | 이해 | Easy, Prereq, Why, Algorithm, Forexample, Dissect, Deepdive, Proof, Codebrief, Algo-perf |
 | 검증과 탐구 | Verify, Counter, Investigate, Landscape, Ladder, Moonshot |
 | 목표 | Aim → Roadmap 또는 Toolstack, Advisor → Landscape |
-| 이해 확인 | Testme, Teachback |
+| 이해 확인 | Testme, Teachback, Hubmap |
 | 정리 | Park, Where, Handoff |
 
 Aim은 목표를 정한 뒤 Roadmap이나 Toolstack을 추천한다. "응"이나 명령어 이름으로 답하면 정한 목표로 이어진다.
@@ -26,6 +26,8 @@ Algo-perf는 `Algo-perf src/orders.py`처럼 코드를 주면 실행 순서대�
 Landscape는 `Landscape 캐릭터를 자연스럽게 걷게 하기, Blender 초보`처럼 목표와 상황을 주면 방법들을 계열별로 넓게 비교한다. 한 질문을 깊게 파려면 Investigate, 쓸 도구를 상의하며 고르려면 Toolstack을 쓴다.
 
 Ladder는 `Ladder oref0의 calculate.js`처럼 출발점을 주고 시작한다. 이후 `↓` `↑` `→` `?` `지도`만 보내며 움직인다. `아래` `위` `옆` `쉽게`로 써도 된다.
+
+Hubmap은 `Hubmap 세뇨관 수송체와 이뇨제`처럼 학습 범위나 자료를 주면, 네트워크로 그리고 여러 경로가 지나는 허브를 찾은 뒤 허브를 지나는 경로로 익히게 한다. 도중에 `지도` `지도 전체` `백지` `급한 것` `그만`을 쓸 수 있다. 한 층씩 자유롭게 탐색하려면 Ladder, 문제만 풀려면 Testme를 쓴다.
 
 Moonshot은 `Moonshot 칼만 필터`처럼 배우는 주제를 주면, 그 지식으로 할 수 있는 뜻밖의 응용 5개를 보여준다. 여러 주제가 섞인 긴 글을 주면 주제별로 나누고, 주제들을 합쳐야 되는 응용도 하나 보여준다. 이미 된 것과 연구 중인 것을 구분한다. 목표에서 방법을 찾는 Landscape와 반대로, 지식에서 할 수 있는 일을 찾는다.
 
