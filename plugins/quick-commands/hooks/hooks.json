@@ -14,41 +14,6 @@
             "type": "command",
             "if": "Read(//**/commands/*.md)",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/quick-commands.mjs\""
-          },
-          {
-            "type": "command",
-            "if": "Read(//**/skills/moonshot/**)",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/quick-commands.mjs\""
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "if": "Bash(node *moonshot.mjs*)",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/quick-commands.mjs\""
-          }
-        ]
-      },
-      {
-        "matcher": "Write",
-        "hooks": [
-          {
-            "type": "command",
-            "if": "Write(//**/.moonshot/*/design.json)",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/quick-commands.mjs\""
-          }
-        ]
-      },
-      {
-        "matcher": "Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "if": "Edit(//**/.moonshot/*/design.json)",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/quick-commands.mjs\""
           }
         ]
       }
