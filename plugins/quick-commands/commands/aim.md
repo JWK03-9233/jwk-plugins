@@ -1,5 +1,5 @@
 ---
-description: 목표를 구체적으로 파악해 정하고 Roadmap이나 Toolstack으로 연결
+description: 흐릿한 목표를 몇 번 묻고 한 문장으로 확정한 뒤 끝냄. 이어서 Roadmap이나 Toolstack으로 연결
 argument-hint: "[하고 싶은 것]"
 disable-model-invocation: true
 next: roadmap, toolstack

@@ -1,5 +1,5 @@
 ---
-description: 목표를 이루는 이론과 기술을 계열별로 폭넓게 조사해 비교
+description: 목표를 이루는 방법(이론과 기술)을 웹에서 폭넓게 조사해 계열별 비교표로 한 번에 보고
 argument-hint: "[목표] [내 상황]"
 disable-model-invocation: true
 ---
