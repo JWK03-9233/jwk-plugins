@@ -1,5 +1,5 @@
 ---
-description: 목표에 쓸 도구, 에이전트, 지식을 상의하며 고름
+description: 목표는 정해졌을 때, 지금 쓸 수 있는 도구와 에이전트를 확인하고 상의하며 골라 최종안을 만듦
 argument-hint: "[이루고 싶은 것]"
 disable-model-invocation: true
 ---

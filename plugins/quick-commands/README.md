@@ -12,8 +12,8 @@ Quickcommand 하고 싶은 말  알맞은 명령을 골라 바로 실행. 말이
 | 묶음 | 명령어 |
 |---|---|
 | 이해 | Easy, Prereq, Why, Algorithm, Forexample, Dissect, Deepdive, Proof, Codebrief |
-| 검증과 탐구 | Verify, Counter, Investigate, Landscape, Ladder |
-| 목표 | Aim → Roadmap 또는 Toolstack, Advisor |
+| 검증과 탐구 | Verify, Counter, Investigate, Landscape, Ladder, Moonshot |
+| 목표 | Aim → Roadmap 또는 Toolstack, Advisor → Landscape |
 | 이해 확인 | Testme, Teachback |
 | 정리 | Park, Where, Handoff |
 
@@ -25,7 +25,9 @@ Landscape는 `Landscape 캐릭터를 자연스럽게 걷게 하기, Blender 초�
 
 Ladder는 `Ladder oref0의 calculate.js`처럼 출발점을 주고 시작한다. 이후 `↓` `↑` `→` `?` `지도`만 보내며 움직인다. `아래` `위` `옆` `쉽게`로 써도 된다.
 
-Advisor는 `Advisor GPT 같은 작은 LLM을 만들어 보고 싶어`처럼 해 보고 싶은 것을 말하면, 사수나 동네 형처럼 진짜 목적과 당연하게 여긴 가정부터 같이 짚어 방향을 잡고, 스스로 생각을 이어가게 돕는다. 방향이 잡히면 작은 일을 하나씩 시키고 결과를 같이 본다. 한 방법에만 매달리고 있을 때도 쓴다. 정해진 계획이 필요하면 Roadmap을 쓴다.
+Moonshot은 `Moonshot 칼만 필터`처럼 배우는 주제를 주면, 그 지식으로 할 수 있는 뜻밖의 응용 5개를 보여준다. 여러 주제가 섞인 긴 글을 주면 주제별로 나누고, 주제들을 합쳐야 되는 응용도 하나 보여준다. 이미 된 것과 연구 중인 것을 구분한다. 목표에서 방법을 찾는 Landscape와 반대로, 지식에서 할 수 있는 일을 찾는다.
+
+Advisor는 `Advisor GPT 같은 작은 LLM을 만들어 보고 싶어`처럼 해 보고 싶은 것을 말하면, 사수나 동네 형처럼 진짜 목적과 당연하게 여긴 가정부터 같이 짚어 방향을 잡고, 스스로 생각을 이어가게 돕는다. 방향이 잡히면 작은 일을 하나씩 시키고 결과를 같이 본다. 한 방법에만 매달리고 있을 때도 쓴다. 방법을 넓게 비교할 때가 되면 Landscape를 권하고, "응"이라고 답하면 이어서 실행한 뒤 다시 조언으로 돌아온다. 목표만 빨리 정하려면 Aim, 정해진 계획이 필요하면 Roadmap을 쓴다.
 
 Quickcommand는 `quickcommand로 이거 쉽게 설명해줘`, `이거 퀵커맨드로 검증해줘`처럼 문장 안에 써도 된다. 고른 명령은 답의 첫 줄에 나온다.
 
