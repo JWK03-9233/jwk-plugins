@@ -42,7 +42,8 @@ function asksForRouting(message) {
   return /(?:quick[\s-]?commands?|퀵\s?커맨드)\s*로(?=$|[\s:,.?!])/i.test(typed);
 }
 
-const describe = (name) => `${name[0].toUpperCase()}${name.slice(1)}: ${command(name).description}`;
+// A skill's description goes on to say when Claude should use it. The list needs only its first sentence.
+const describe = (name) => `${name[0].toUpperCase()}${name.slice(1)}: ${command(name).description.split(". ")[0]}`;
 
 function context(input) {
   if (input.hook_event_name === "SessionStart") return read("rules.md");

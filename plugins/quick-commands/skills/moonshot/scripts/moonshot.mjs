@@ -309,7 +309,7 @@ function judge(design, state, data) {
     }
     if (i.mark === "wrong") need(i, "note");
   }
-  const gaps = items.filter((i) => i.mark !== "ok").map((i) => `${i.mark === "wrong" ? "틀림" : "빠짐"} [${KINDS[i.kind]}] ${i.mark === "wrong" ? i.note : i.ask ?? i.note}`);
+  const gaps = items.filter((i) => i.mark !== "ok").map((i) => `${i.mark === "wrong" ? "틀림" : "빠짐"} [${KINDS[i.kind]}] ${i.note ?? i.ask}`);
   const shown = squash(`${said.join("")}${JSON.stringify(brief)}`);
   for (const c of concepts) {
     if ((state.hints[c.id] ?? 0) >= 2 || state.told.has(c.id) || shown.includes(squash(c.name))) continue;

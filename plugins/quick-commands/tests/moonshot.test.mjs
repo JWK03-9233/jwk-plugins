@@ -73,6 +73,13 @@ test("credit needs the player's own words", () => {
   g.no(/quote가 사용자의 답에/, "grade", c1(END, SD, { mark: "missing" }));
 });
 
+test("a judge can say exactly what is missing when part of it is there", () => {
+  const g = game();
+  g.ok("answer", answer("점검해야 한다. 표준편차가 14회다. 2.9배다."));
+  const out = g.ok("grade", c1(END, SD, { mark: "missing", note: "2.9배가 나온 과정이 없다" }));
+  assert.match(out, /부족\n- 빠짐 \[추론 단계\] 2\.9배가 나온 과정이 없다/);
+});
+
 test("a grade must cover every expected item", () => {
   const g = game();
   g.ok("answer", answer(C1));

@@ -45,12 +45,16 @@ Moonshot 말고는 파일에 상태를 저장하지 않는다. Park 목록은 �
 
 ### Moonshot의 구조
 
+`skills/moonshot/` 안에 모두 있다. `agents/moonshot-*.md`는 같은 지침을 서브에이전트로 실행할 때만 쓴다.
+
 | 파일 | 맡는 일 |
 |---|---|
-| `skills/moonshot/SKILL.md` | 턴마다 밟을 절차와 말투 |
-| `agents/moonshot-designer.md` | 상황과 기대 답변을 정해 `design.json`에 쓴다 |
-| `agents/moonshot-judge.md` | 답을 기대 항목과 하나씩 대조한다 |
-| `skills/moonshot/scripts/moonshot.mjs` | 설계 검사, 기록, 힌트 단계, 판정 계산, 마무리 자료 |
+| `SKILL.md` | 턴마다 밟을 절차와 말투 |
+| `references/designer.md` | 상황과 기대 답변을 정해 `design.json`에 쓴다 |
+| `references/judge.md` | 답을 기대 항목과 하나씩 대조한다 |
+| `scripts/moonshot.mjs` | 설계 검사, 기록, 힌트 단계, 판정 계산, 마무리 자료 |
+
+claude.ai 채팅에서는 코드 실행을 켜야 한다. 훅과 서브에이전트가 없어서 Claude 하나가 설계와 판정까지 맡고, 기록은 채팅의 임시 작업 공간에만 남는다. 한 판은 같은 대화에서 끝낸다.
 
 진행 기록은 프로젝트의 `.moonshot/<이름>/`에 남고 git에는 올라가지 않는다. 대화가 압축되거나 새 세션을 열어도 `Moonshot 이어서`로 잇는다. `design.json`에는 정답이 있으니 끝나기 전에 열지 않는다. 훅은 이 스크립트 실행과 `design.json` 쓰기를 확인 창 없이 허용한다. 확인 창에 정답이 보이기 때문이다.
 
