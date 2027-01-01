@@ -13,7 +13,7 @@ Quickcommand 하고 싶은 말  알맞은 명령을 골라 바로 실행. 말이
 |---|---|
 | 이해 | Easy, Prereq, Why, Algorithm, Forexample, Dissect, Deepdive, Proof, Codebrief |
 | 검증과 탐구 | Verify, Counter, Investigate, Landscape, Ladder |
-| 목표 | Aim → Roadmap 또는 Toolstack |
+| 목표 | Aim → Roadmap 또는 Toolstack, Advisor |
 | 이해 확인 | Testme, Teachback |
 | 정리 | Park, Where, Handoff |
 
@@ -25,9 +25,11 @@ Landscape는 `Landscape 캐릭터를 자연스럽게 걷게 하기, Blender 초�
 
 Ladder는 `Ladder oref0의 calculate.js`처럼 출발점을 주고 시작한다. 이후 `↓` `↑` `→` `?` `지도`만 보내며 움직인다. `아래` `위` `옆` `쉽게`로 써도 된다.
 
+Advisor는 `Advisor GPT 같은 작은 LLM을 만들어 보고 싶어`처럼 해 보고 싶은 것을 말하면, 사수나 동네 형처럼 진짜 목적과 당연하게 여긴 가정부터 같이 짚어 방향을 잡고, 스스로 생각을 이어가게 돕는다. 방향이 잡히면 작은 일을 하나씩 시키고 결과를 같이 본다. 한 방법에만 매달리고 있을 때도 쓴다. 정해진 계획이 필요하면 Roadmap을 쓴다.
+
 Quickcommand는 `quickcommand로 이거 쉽게 설명해줘`, `이거 퀵커맨드로 검증해줘`처럼 문장 안에 써도 된다. 고른 명령은 답의 첫 줄에 나온다.
 
-Deepdive는 명령어를 쓰지 않아도 "교과서처럼", "챕터로", "깊이 있게" 설명해 달라고 하면 Claude가 스스로 부를 수 있다. "자세히"만으로는 부르지 않는다. 나머지는 직접 부를 때만 실행된다.
+Deepdive는 명령어를 쓰지 않아도 "교과서처럼", "챕터로", "깊이 있게" 설명해 달라고 하면 Claude가 스스로 부를 수 있다. "자세히"만으로는 부르지 않는다. Advisor도 어디서부터 시작할지 조언을 구하면 스스로 부를 수 있다. 나머지는 직접 부를 때만 실행된다.
 
 Quickcommand는 고른 명령의 파일만 읽는다. 훅은 이 플러그인의 `commands/*.md`를 읽는 것만 확인 창 없이 허용한다.
 
