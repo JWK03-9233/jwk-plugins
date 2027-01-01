@@ -12,7 +12,7 @@ Quickcommand 하고 싶은 말  알맞은 명령을 골라 바로 실행. 말이
 | 묶음 | 명령어 |
 |---|---|
 | 이해 | Easy, Prereq, Why, Algorithm, Forexample, Dissect, Deepdive, Proof, Codebrief |
-| 검증과 탐구 | Verify, Counter, Investigate, Ladder |
+| 검증과 탐구 | Verify, Counter, Investigate, Landscape, Ladder |
 | 목표 | Aim → Roadmap 또는 Toolstack |
 | 이해 확인 | Testme, Teachback |
 | 정리 | Park, Where, Handoff |
@@ -20,6 +20,8 @@ Quickcommand 하고 싶은 말  알맞은 명령을 골라 바로 실행. 말이
 Aim은 목표를 정한 뒤 Roadmap이나 Toolstack을 추천한다. "응"이나 명령어 이름으로 답하면 정한 목표로 이어진다.
 
 Codebrief는 `Codebrief https://github.com/owner/repo`처럼 레포 주소를 주면 목적, 사용 흐름, 구조도, 스택, 연결 방식을 1~2쪽으로 정리한다.
+
+Landscape는 `Landscape 캐릭터를 자연스럽게 걷게 하기, Blender 초보`처럼 목표와 상황을 주면 방법들을 계열별로 넓게 비교한다. 한 질문을 깊게 파려면 Investigate, 쓸 도구를 상의하며 고르려면 Toolstack을 쓴다.
 
 Ladder는 `Ladder oref0의 calculate.js`처럼 출발점을 주고 시작한다. 이후 `↓` `↑` `→` `?` `지도`만 보내며 움직인다. `아래` `위` `옆` `쉽게`로 써도 된다.
 
