@@ -1,0 +1,11 @@
+{
+  "quick-commands": {
+    "PreInvocation": [{ "type": "command", "command": "node ./hooks/quick-commands-agy.mjs" }],
+    "PreToolUse": [
+      {
+        "matcher": "read_file",
+        "hooks": [{ "type": "command", "command": "node ./hooks/quick-commands-agy.mjs" }]
+      }
+    ]
+  }
+}

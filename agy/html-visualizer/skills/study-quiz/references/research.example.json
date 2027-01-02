@@ -1,0 +1,80 @@
+{
+  "topic": "HTTP 캐시",
+  "question": "브라우저는 언제 서버에 다시 묻지 않을까?",
+  "level": "웹 개발 입문자",
+  "sections": [
+    {
+      "id": "fresh",
+      "title": "신선한 응답은 다시 묻지 않는다",
+      "lead": "캐시는 저장한 응답이 아직 쓸 만한지부터 따진다.",
+      "facts": [
+        { "id": "fresh-1", "text": "캐시는 응답을 저장해 두었다가 이후 요청에 다시 쓴다.", "sources": ["rfc9111"] },
+        { "id": "fresh-2", "text": "max-age=N은 응답이 만들어진 뒤 N초 동안 신선하다는 뜻이다.", "sources": ["rfc9111", "mdn-cc"] },
+        { "id": "fresh-3", "text": "s-maxage는 CDN 같은 공유 캐시에만 적용되고, 그곳에서는 max-age보다 우선한다.", "sources": ["rfc9111", "mdn-cc"] }
+      ]
+    },
+    {
+      "id": "directive",
+      "title": "no-cache는 저장을 막지 않는다",
+      "lead": "이름이 비슷한 지시어 세 개가 서로 다른 것을 제한한다.",
+      "facts": [
+        { "id": "directive-1", "text": "no-cache가 붙은 응답은 저장할 수 있지만, 다시 쓰기 전에 매번 서버에 확인해야 한다.", "sources": ["rfc9111", "mdn-cc"] },
+        { "id": "directive-2", "text": "no-store는 응답을 어떤 캐시에도 저장하지 말라는 지시어다.", "sources": ["rfc9111", "mdn-cc"] },
+        { "id": "directive-3", "text": "private이 붙은 응답은 공유 캐시가 저장할 수 없고, 브라우저 같은 개인 캐시는 저장할 수 있다.", "sources": ["rfc9111", "mdn-cc"] }
+      ],
+      "figure": {
+        "type": "table",
+        "caption": "지시어별로 허용되는 것",
+        "columns": ["지시어", "브라우저 저장", "CDN 저장", "재사용 전 확인"],
+        "rows": [
+          ["no-cache", "가능", "가능", "매번"],
+          ["no-store", "금지", "금지", "해당 없음"],
+          ["private", "가능", "금지", "오래되면"]
+        ],
+        "sources": ["rfc9111"]
+      }
+    },
+    {
+      "id": "validate",
+      "title": "오래된 응답도 버리지 않고 확인한다",
+      "lead": "내용이 그대로라면 본문을 다시 받을 필요가 없다.",
+      "facts": [
+        { "id": "validate-1", "text": "ETag는 응답의 특정 버전을 가리키는 식별자다.", "sources": ["rfc9110"] },
+        { "id": "validate-2", "text": "캐시는 저장해 둔 ETag를 If-None-Match 헤더에 담아 바뀌었는지 묻는다.", "sources": ["rfc9110", "rfc9111"] },
+        { "id": "validate-3", "text": "바뀌지 않았으면 서버는 본문 없이 304로 답하고, 캐시는 저장된 본문을 다시 쓴다.", "sources": ["rfc9110", "rfc9111"] }
+      ],
+      "figure": {
+        "type": "steps",
+        "caption": "내용이 바뀌지 않았을 때의 재검증",
+        "items": ["저장된 응답이 오래됐는지 확인한다", "ETag를 If-None-Match에 담아 보낸다", "서버가 304로 답한다", "저장된 본문을 다시 쓴다"],
+        "sources": ["rfc9111"]
+      }
+    },
+    {
+      "id": "standard",
+      "title": "현재 기준 문서는 RFC 9111이다",
+      "lead": "오래된 글을 읽을 때는 어느 표준을 인용하는지 본다.",
+      "facts": [
+        { "id": "standard-1", "text": "RFC 9111은 2022년 6월에 나왔고 RFC 7234를 대체했다.", "sources": ["rfc9111"] }
+      ],
+      "figure": {
+        "type": "timeline",
+        "caption": "HTTP 캐시를 정의한 문서",
+        "items": [
+          { "when": "1999", "what": "RFC 2616. HTTP/1.1 전체를 한 문서에 담았다" },
+          { "when": "2014", "what": "RFC 7234. 캐시가 별도 문서가 됐다" },
+          { "when": "2022", "what": "RFC 9111. 현재 표준이다" }
+        ],
+        "sources": ["rfc9111", "rfc7234", "rfc2616"]
+      }
+    }
+  ],
+  "sources": [
+    { "id": "rfc9111", "title": "RFC 9111: HTTP Caching", "url": "https://www.rfc-editor.org/rfc/rfc9111.html" },
+    { "id": "rfc9110", "title": "RFC 9110: HTTP Semantics", "url": "https://www.rfc-editor.org/rfc/rfc9110.html" },
+    { "id": "rfc7234", "title": "RFC 7234: HTTP/1.1 Caching", "url": "https://www.rfc-editor.org/rfc/rfc7234.html" },
+    { "id": "rfc2616", "title": "RFC 2616: HTTP/1.1", "url": "https://www.rfc-editor.org/rfc/rfc2616.html" },
+    { "id": "mdn-cc", "title": "MDN: Cache-Control", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control" }
+  ],
+  "gaps": []
+}
