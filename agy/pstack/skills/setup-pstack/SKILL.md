@@ -5,7 +5,7 @@ description: Configure which models pstack uses per role. Detects available mode
 
 # Setup pstack
 
-On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
+On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md) before following this skill, unless you already have. Write only `~/.gemini/config/pstack-models.md`. Agent file tools may be blocked there. When reading is blocked, start from `inherit` or the saved role lines in the session-start message. When writing is blocked, print the path and the full contents for the user to save. Take models from `invoke_subagent`'s `Model` enum: `inherit`, `flash_lite`, `flash`, `pro`, and the display names it lists. Skip the effort questions, and omit `default effort` and `@<level>` suffixes. Skip step 7, since the session-start hook injects the role lines.
 
 Write the per-role model override sheet. Each pstack skill names a default model inline; the override sheet adapts those defaults to the models you actually have access to.
 

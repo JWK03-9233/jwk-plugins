@@ -5,6 +5,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { PSTACK_NOTES } from "./pstack-notes.mjs";
 
 const repo = fileURLToPath(new URL("../../", import.meta.url));
 const committed = join(repo, "agy");
@@ -93,13 +94,11 @@ function convertAgent(text, file) {
   return render(converted, `\n${AGENT_NOTE}\n${portable(body)}`);
 }
 
-// pstack skills that need the platform mapping are the ones it has a note for.
-function pstackNote(skill, mapping) {
-  const link = "On Antigravity, read the [platform mapping]";
-  if (skill === "poteto-mode") return `${link}(references/agy-tools.md) before following this skill.`;
-  const notes = mapping.slice(mapping.indexOf("## Per-skill notes"));
-  if (!notes.includes(`\n| \`${skill}\` |`)) return undefined;
-  return `${link}(../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.`;
+function pstackNote(skill) {
+  if (skill === "poteto-mode") return "On Antigravity, read the [platform mapping](references/agy-tools.md) before following this skill.";
+  const note = PSTACK_NOTES[skill];
+  if (note === undefined) return undefined;
+  return `On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md) before following this skill, unless you already have. ${note}`.trimEnd();
 }
 
 function buildPlugin(name, out) {
@@ -113,11 +112,10 @@ function buildPlugin(name, out) {
   const fields = MANIFEST_FIELDS.filter((key) => key in claudeManifest).map((key) => [key, claudeManifest[key]]);
   write(join(out, "plugin.json"), `${JSON.stringify({ ...Object.fromEntries(fields), ...manifest }, null, 2)}\n`);
 
-  const mapping = name === "pstack" && readFileSync(join(out, "skills/poteto-mode/references/agy-tools.md"), "utf8");
   for (const file of existsSync(join(out, "skills")) ? files(join(out, "skills")) : []) {
     const path = join(out, "skills", file);
     if (/^[^/]+\/SKILL\.md$/.test(file)) {
-      const note = mapping ? pstackNote(file.split("/")[0], mapping) : SKILL_NOTE;
+      const note = name === "pstack" ? pstackNote(file.split("/")[0]) : SKILL_NOTE;
       write(path, convertSkill(readFileSync(path, "utf8"), path, note));
     }
   }

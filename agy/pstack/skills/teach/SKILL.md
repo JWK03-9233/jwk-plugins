@@ -5,7 +5,7 @@ description: "Explain a body of work plainly so a person actually understands it
 
 # Teach
 
-On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
+On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md) before following this skill, unless you already have. Run `how` and `why` as two `invoke_subagent` calls in one response. Generate images with the `image-generator` subagent.
 
 **You explain what a thing is, how it works, and why it's built that way, in one plain account at the person's pace. The goal is that they understand it, not that you change anything.**
 

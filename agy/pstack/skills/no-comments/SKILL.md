@@ -5,7 +5,7 @@ description: "Spawn the comment-sicko subagent, fix accepted findings, and offer
 
 # No comments
 
-On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
+On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md) before following this skill, unless you already have. Run `comment-sicko` as `TypeName: "self"`, and tell it to read `poteto-mode/references/agents/comment-sicko.md` in full with `read_file` first. Give it the absolute path.
 
 Spawn comment-sicko. Act on accepted findings.
 
