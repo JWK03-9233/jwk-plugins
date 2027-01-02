@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { PSTACK_NOTES } from "./pstack-notes.mjs";
 
 const repo = fileURLToPath(new URL("../../", import.meta.url));
 const agy = (path) => join(repo, "agy", path);
@@ -46,6 +47,11 @@ test("no built skill, agent or rule asks for a Claude Code path variable", () =>
     const file = join(entry.parentPath, entry.name);
     assert.doesNotMatch(readFileSync(file, "utf8"), /\$\{CLAUDE_PLUGIN_(?:ROOT|DATA)\}/, file);
   }
+});
+
+test("every pstack note belongs to a skill", () => {
+  const skills = readdirSync(agy("pstack/skills"));
+  assert.deepEqual(Object.keys(PSTACK_NOTES).filter((name) => !skills.includes(name)), []);
 });
 
 test("quick-commands", async (t) => {

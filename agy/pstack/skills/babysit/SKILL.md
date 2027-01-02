@@ -5,7 +5,7 @@ description: Watch an open PR — fix failing CI, handle the straightforward rev
 
 # Babysit a PR
 
-On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
+On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md) before following this skill, unless you already have. Read [agy-sessions.md](../poteto-mode/references/agy-sessions.md) for `loop` and the PR watcher.
 
 The implementation is a loop over `gh` CLI plus the Claude Code `loop` skill for pacing.
 

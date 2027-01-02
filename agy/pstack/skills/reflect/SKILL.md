@@ -5,7 +5,7 @@ description: Mine the active transcript for durable learnings and route each to 
 
 # Reflect
 
-On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
+On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md) before following this skill, unless you already have. Read [agy-sessions.md](../poteto-mode/references/agy-sessions.md) for this session's transcript, and [agy-skills.md](../poteto-mode/references/agy-skills.md) for where skills and instructions go.
 
 Mine this conversation for durable learnings and route each to an edit on an existing skill.
 

@@ -38,7 +38,7 @@ node --test tools/agy/build.test.mjs      # 훅과 변환 결과 시험
 agy plugin validate agy/pstack            # Antigravity 검증기
 ```
 
-`plugins/`나 `tools/agy/`를 고치면 다시 생성해 함께 커밋합니다. Antigravity에서만 쓰는 훅과 도구 대응표는 `tools/agy/overlay/<이름>/`에 있습니다. `overlay/pstack`의 `agy-tools.md`와 `session-start.md`는 [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) 1.0.4에서 가져왔습니다.
+`plugins/`나 `tools/agy/`를 고치면 다시 생성해 함께 커밋합니다. Antigravity에서만 쓰는 훅과 도구 대응표는 `tools/agy/overlay/<이름>/`에 있습니다. pstack 스킬마다 다른 안내는 `tools/agy/pstack-notes.mjs`에 적으면 그 스킬에만 들어갑니다. `overlay/pstack`의 `agy-tools.md`와 `session-start.md`는 [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) 1.0.4에서 가져왔습니다.
 
 이 레포를 받은 폴더의 `agy/`를 `~/.gemini/config/plugins.json`에 적으면 다섯 플러그인이 모두 로드되고, `git pull`로 갱신됩니다. 이렇게 불러온 플러그인은 `agy plugin list`에는 나오지 않습니다. 프로젝트의 `.agents/plugins.json`은 프로젝트 밖의 경로를 불러오지 않으니 전역 파일에 적습니다.
 

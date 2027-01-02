@@ -5,7 +5,7 @@ description: "Launch both thermo-nuclear review subagents in parallel, then synt
 
 # Thermos
 
-On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
+On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md) before following this skill, unless you already have. Run each reviewer as `TypeName: "research"`. Tell one to read `thermo-nuclear-review/SKILL.md` and the other `thermo-nuclear-code-quality-review/SKILL.md`, in full with `read_file` first and by absolute path, and to review only the diff and excerpts in its `Prompt`. When the review needs pull request discussion, read it with `gh` in this session after both report.
 
 Run the two thermo review passes as async background subagents in parallel, then synthesize their results.
 

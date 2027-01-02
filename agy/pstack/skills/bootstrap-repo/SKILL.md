@@ -5,6 +5,8 @@ description: "Set up a repository so pstack runs follow its rules: the decisions
 
 # Bootstrap repo
 
+On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md) before following this skill, unless you already have. Read [agy-skills.md](../poteto-mode/references/agy-skills.md) for where skills and instructions go.
+
 pstack's defaults assume a repository with PRs, remote CI, and no rules of its own. Its subagents follow `poteto-mode/worker.md`, which defers to the repository's instructions only where they exist. This skill writes those instructions, so every run and every subagent works to the repository's bar instead of pstack's defaults.
 
 Work in the repository root (`git rev-parse --show-toplevel`). The templates are in English. Write the files in the language the repository's existing instructions use, translating the templates when it is another language.

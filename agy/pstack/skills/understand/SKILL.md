@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Understand
 
-On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
+On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md) before following this skill, unless you already have. After the user types `/understand`, a hook refuses `write_file` and `edit_file` inside a project for the rest of the conversation. To send a plan to another session, use `hc send` when `$HC_TERMINAL_ID` is set. Otherwise print the brief in one code block.
 
 **What this session produces is the user's understanding, not code.** These rules hold until the session ends. Work that comes out of it happens in another session.
 

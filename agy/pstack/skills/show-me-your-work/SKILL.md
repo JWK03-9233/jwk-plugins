@@ -5,7 +5,7 @@ description: "Keep a reviewable decision trail for long-running or unattended wo
 
 # Show me your work
 
-On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
+On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md) before following this skill, unless you already have. Check the log against this session's context or its transcript, which [agy-sessions.md](../poteto-mode/references/agy-sessions.md) locates.
 
 Keep one canonical log.
 

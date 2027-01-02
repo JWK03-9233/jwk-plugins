@@ -5,7 +5,7 @@ description: "Reconstruct your recent working context from your own chat history
 
 # Recall
 
-On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
+On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md) before following this skill, unless you already have. Read [agy-sessions.md](../poteto-mode/references/agy-sessions.md) for where transcripts are.
 
 **Before you start or resume work, you rebuild the user's recent working context and hand back a tight capsule of where things stand now and what to do next.**
 

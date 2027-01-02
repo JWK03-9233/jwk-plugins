@@ -5,7 +5,7 @@ description: "Audit unstructured agent-facing prose, replace enforceable rules w
 
 # No prose
 
-On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
+On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md) before following this skill, unless you already have. Read [agy-skills.md](../poteto-mode/references/agy-skills.md) for where skills and instructions live.
 
 Audit unstructured agent-facing text in scope, replace enforceable rules with executable code, types, lints, or tests, and keep only prose that proves its value under blinded ablation.
 
